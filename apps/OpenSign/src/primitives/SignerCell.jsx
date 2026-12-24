@@ -68,11 +68,11 @@ const SignerCell = ({ reportName, item, handleRemovePrefill }) => {
                 onClick={() => setIsModal({ [`${item.objectId}_${i}`]: true })}
                 className={`${
                   x.Activity === "SIGNED"
-                    ? "op-border-primary op-text-primary"
+                    ? "bg-secondary/10 text-info opensigndark:text-accent"
                     : x.Activity === "VIEWED"
-                      ? "border-green-400 text-green-400"
-                      : "border-base-content text-base-content"
-                } focus:outline-none border-2 w-[60px] h-[30px] text-[11px] rounded-full`}
+                      ? "bg-green-600/10 text-green-700 opensigndark:text-green-400"
+                      : "bg-base-300 text-base-content"
+                } focus:outline-none w-[60px] h-6 text-[11px] font-medium rounded-md`}
               >
                 {x?.Activity?.toUpperCase() || "-"}
               </button>

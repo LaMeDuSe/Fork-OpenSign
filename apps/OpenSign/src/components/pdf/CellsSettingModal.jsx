@@ -100,7 +100,7 @@ export default function CellsSettingModal({
             />
           </div>
         </div>
-        <div className="h-[1px] w-full bg-[#b7b3b3] my-[16px]"></div>
+        <div className="h-[1px] w-full bg-base-300 my-[16px]"></div>
         <button type="submit" className="op-btn op-btn-primary">
           {t("save")}
         </button>

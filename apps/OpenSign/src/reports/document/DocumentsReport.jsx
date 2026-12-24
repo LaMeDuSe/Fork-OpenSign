@@ -1083,9 +1083,9 @@ const DocumentsReport = (props) => {
         )}
         <div
           ref={titleRef}
-          className="flex flex-row items-center justify-between my-2 mx-3 text-[20px] md:text-[23px]"
+          className="flex flex-row items-center justify-between my-2 mx-3 text-xl"
         >
-          <div className="font-light">
+          <div className="font-semibold">
             {t(`report-name.${props.ReportName}`)}{" "}
             {props.report_help && (
               <span className="text-xs md:text-[13px] font-normal">
@@ -1183,7 +1183,7 @@ const DocumentsReport = (props) => {
           }`}
         >
           <table className="op-table border-collapse w-full mb-4">
-            <thead className="text-[14px] text-center">
+            <thead className="text-left">
               <tr className="border-y-[1px]">
                 {props.heading?.map((item, i) => (
                   <th key={i} className="p-2">
@@ -1198,7 +1198,7 @@ const DocumentsReport = (props) => {
                 )}
               </tr>
             </thead>
-            <tbody className="text-[12px]">
+            <tbody className="text-[13px]">
               {props.List?.length > 0 &&
                 !props.searchLoader &&
                 currentList.map((item, index) => (
@@ -1244,7 +1244,7 @@ const DocumentsReport = (props) => {
                                 >
                                   <i className={act.btnIcon}></i>
                                   {act.btnLabel && (
-                                    <span className="uppercase font-medium">
+                                    <span className="font-medium">
                                       {t(`btnLabel.${act.btnLabel}`)}
                                     </span>
                                   )}
@@ -1310,7 +1310,7 @@ const DocumentsReport = (props) => {
                                   {t("do-you-want-recreate-document?")}
                                 </p>
                               </div>
-                              <hr className="bg-[#ccc] mt-2.5" />
+                              <hr className="bg-base-300 mt-2.5" />
                               <div className="flex items-center justify-center mt-[14px] md:mt-[16px] gap-2 text-white">
                                 <button
                                   onClick={() => handleRecreateDoc(item)}
@@ -1395,7 +1395,7 @@ const DocumentsReport = (props) => {
                                     {t("save-as-template-?")}
                                     {handleWarning(item)}
                                   </div>
-                                  <hr className="bg-[#ccc] mt-3" />
+                                  <hr className="bg-base-300 mt-3" />
                                   <div className="flex items-center mt-3 gap-2 text-white">
                                     <button
                                       onClick={() => handleSaveAsTemplate(item)}
@@ -1495,7 +1495,7 @@ const DocumentsReport = (props) => {
                             <div className="text-lg font-normal text-base-content">
                               {t("delete-document-alert")}
                             </div>
-                            <hr className="bg-[#ccc] mt-4" />
+                            <hr className="bg-base-300 mt-4" />
                             <div className="flex items-center mt-3 gap-2 text-white">
                               <button
                                 onClick={() => handleDelete(item)}
@@ -1965,7 +1965,7 @@ const DocumentsReport = (props) => {
               </div>
             )}
             {!mailStatus && (
-              <div className="w-full h-[1px] bg-[#9f9f9f] my-[15px]"></div>
+              <div className="w-full h-[1px] bg-base-300 my-[15px]"></div>
             )}
             {mailStatus !== "quotareached" && (
               <div

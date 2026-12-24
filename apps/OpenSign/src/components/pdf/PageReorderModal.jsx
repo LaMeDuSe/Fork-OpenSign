@@ -77,7 +77,7 @@ export default function PageReorderModal({
             </div>
           </div>
         ))}
-        <div className="h-[1px] bg-[#9f9f9f] w-full my-[15px]"></div>
+        <div className="h-[1px] bg-base-300 w-full my-[15px]"></div>
         <button onClick={handleSave} type="button" className="op-btn op-btn-primary" disabled={isUnchanged}>
           {t("save")}
         </button>

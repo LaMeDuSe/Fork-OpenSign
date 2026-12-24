@@ -725,7 +725,7 @@ function Header(props) {
         <div className="h-[100%] p-[20px]">
           <p className="font-medium text-base-content">{t("delete-alert-2")}</p>
           <p className="pt-3 text-base-content">{t("delete-note")}</p>
-          <div className="h-[1px] bg-[#9f9f9f] w-full my-[15px]"></div>
+          <div className="h-[1px] bg-base-300 w-full my-[15px]"></div>
           <button
             onClick={() => handleDetelePage()}
             type="button"

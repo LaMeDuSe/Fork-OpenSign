@@ -740,7 +740,7 @@ const Forms = (props) => {
   };
   return (
     <div
-      className={`${isSubmit || isInitializing ? "" : "shadow-md rounded-box my-[2px] p-3 bg-base-100 text-base-content"}`}
+      className={`${isSubmit || isInitializing ? "" : "shadow-md rounded-box max-w-4xl mx-auto p-[16px] md:p-6 bg-base-100 text-base-content"}`}
     >
       {isAlert?.message && <Alert type={isAlert.type}>{isAlert.message}</Alert>}
       {isSubmit || isInitializing ? (
@@ -791,7 +791,7 @@ const Forms = (props) => {
           </ModalUi>
           <form onSubmit={handleSubmit}>
             <div className="mb-[11px]">
-              <h1 className="text-[20px] font-semibold">{t(props?.title)}</h1>
+              <h1 className="text-2xl font-semibold">{t(props?.title)}</h1>
               {props.title === "Sign Yourself" && (
                 <div className="text-gray-500 text-xs mt-1">
                   {t("signyour-self-description")}
@@ -853,7 +853,7 @@ const Forms = (props) => {
                   <input
                     type="file"
                     multiple
-                    className="op-file-input op-file-input-bordered op-file-input-sm focus:outline-none hover:border-base-content w-full text-xs"
+                    className="op-file-input op-file-input-bordered op-file-input-sm file-drop focus:outline-none hover:border-base-content w-full text-xs"
                     onChange={(e) => handleFileInput(e)}
                     ref={inputFileRef}
                     accept="application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/png,image/jpeg"
@@ -866,7 +866,7 @@ const Forms = (props) => {
                 </div>
               )}
             </div>
-            <div className="text-xs mt-2">
+            <div className="text-xs mt-[16px]">
               <label className="block">
                 {props.title === "New Template"
                   ? t("template-title")
@@ -886,7 +886,7 @@ const Forms = (props) => {
               />
             </div>
             {props.title === "New Template" && (
-              <div className="text-xs mt-2">
+              <div className="text-xs mt-[16px]">
                 <label className="block">{t("description")}</label>
                 <input
                   name="Description"
@@ -906,7 +906,7 @@ const Forms = (props) => {
                 required
               />
             )}
-            <div className="text-xs mt-2">
+            <div className="text-xs mt-[16px]">
               <label className="block">
                 {t("report-heading.Note")}
                 <span className="text-red-500 text-[13px]">*</span>
@@ -943,7 +943,7 @@ const Forms = (props) => {
                       <span className=" mb-2 font-[400]">
                         {t("form-title-1")}
                       </span>
-                      <div className="text-xs mt-3">
+                      <div className="text-xs mt-[16px]">
                         <label className="block">
                           {t("send-in-order")}
                           <a
@@ -951,7 +951,7 @@ const Forms = (props) => {
                             className="ml-1"
                           >
                             <sup>
-                              <i className="fa-light fa-question rounded-full border-[#33bbff] text-[#33bbff] text-[13px] border-[1px] py-[1.5px] px-[4px]"></i>
+                              <i className="fa-light fa-question rounded-full border-current opacity-50 text-[11px] border-[1px] py-[1.5px] px-[4px]"></i>
                             </sup>
                           </a>
                           <Tooltip id="sendInOrder-tooltip" className="z-[999]">
@@ -1030,7 +1030,7 @@ const Forms = (props) => {
                     <>
                       {props.title === "New Template" &&
                         formData?.autoreminder === true && (
-                          <div className="text-xs mt-2">
+                          <div className="text-xs mt-[16px]">
                             <label className="block">
                               {t("remind-once")}
                               <span className="text-red-500 text-[13px]">
@@ -1056,7 +1056,7 @@ const Forms = (props) => {
                           <span className=" mt-2 font-[400]">
                             {t("form-title-1")}
                           </span>
-                          <div className="text-xs mt-3">
+                          <div className="text-xs mt-[16px]">
                             <label className="block">
                               {t("send-in-order")}
                               <a
@@ -1064,7 +1064,7 @@ const Forms = (props) => {
                                 className="ml-1"
                               >
                                 <sup>
-                                  <i className="fa-light fa-question rounded-full border-[#33bbff] text-[#33bbff] text-[13px] border-[1px] py-[1.5px] px-[4px]"></i>
+                                  <i className="fa-light fa-question rounded-full border-current opacity-50 text-[11px] border-[1px] py-[1.5px] px-[4px]"></i>
                                 </sup>
                               </a>
                               <Tooltip
@@ -1152,7 +1152,7 @@ const Forms = (props) => {
                       )}
                       <div className="overflow-y-auto z-[40] transition-all">
                         {props.title !== "Sign yourself" && (
-                          <div className="text-xs mt-2">
+                          <div className="text-xs mt-[16px]">
                             <label className="block">
                               {t("time-to-complete")}
                               <span className="text-red-500 text-[13px]">
@@ -1217,7 +1217,7 @@ const Forms = (props) => {
                   <div className="card bg-base-100 rounded-box p-3 flex-grow-0 w-full">
                     {formData?.autoreminder === true &&
                       props.title !== "New Template" && (
-                        <div className="text-xs mt-2">
+                        <div className="text-xs mt-[16px]">
                           <label className="block">
                             {t("remind-once")}
                             <span className="text-red-500 text-[13px]">*</span>
@@ -1237,7 +1237,7 @@ const Forms = (props) => {
                         </div>
                       )}
                     <span className="font-[400] mt-2">{t("form-title-2")}</span>
-                    <div className="text-xs mt-3">
+                    <div className="text-xs mt-[16px]">
                       <label className="block">
                         <span>
                           {t("enable-tour")}
@@ -1246,7 +1246,7 @@ const Forms = (props) => {
                             className="ml-1"
                           >
                             <sup>
-                              <i className="fa-light fa-question rounded-full border-[#33bbff] text-[#33bbff] text-[13px] border-[1px] py-[1.5px] px-[4px]"></i>
+                              <i className="fa-light fa-question rounded-full border-current opacity-50 text-[11px] border-[1px] py-[1.5px] px-[4px]"></i>
                             </sup>
                           </a>
                         </span>
@@ -1298,12 +1298,12 @@ const Forms = (props) => {
                         </div>
                       </div>
                     </div>
-                    <div className="text-xs mt-3">
+                    <div className="text-xs mt-[16px]">
                       <label className="block">
                         {t("notify-on-signatures")}
                         <a data-tooltip-id="nos-tooltip" className="ml-1">
                           <sup>
-                            <i className="fa-light fa-question rounded-full border-[#33bbff] text-[#33bbff] text-[13px] border-[1px] py-[1.5px] px-[4px]"></i>
+                            <i className="fa-light fa-question rounded-full border-current opacity-50 text-[11px] border-[1px] py-[1.5px] px-[4px]"></i>
                           </sup>
                         </a>
                         <Tooltip id="nos-tooltip" className="z-[999]">
@@ -1345,7 +1345,7 @@ const Forms = (props) => {
                         </div>
                       </div>
                     </div>
-                    <div className="text-xs mt-2">
+                    <div className="text-xs mt-[16px]">
                       <label className="block">{t("redirect-url")}</label>
                       <input
                         name="RedirectUrl"
@@ -1359,7 +1359,7 @@ const Forms = (props) => {
                       />
                     </div>
                     {props.title !== "Sign Yourself" && (
-                      <div className="text-xs mt-3">
+                      <div className="text-xs mt-[16px]">
                         <label htmlFor="penColors">
                           {t("pen-colors")}
                           <a
@@ -1367,7 +1367,7 @@ const Forms = (props) => {
                             className="ml-1"
                           >
                             <sup>
-                              <i className="fa-light fa-question rounded-full border-[#33bbff] text-[#33bbff] text-[13px] border-[1px] py-[1.5px] px-[4px]"></i>
+                              <i className="fa-light fa-question rounded-full border-current opacity-50 text-[11px] border-[1px] py-[1.5px] px-[4px]"></i>
                             </sup>
                           </a>
                           <Tooltip id="pen-colors-tooltip" className="z-[999]">

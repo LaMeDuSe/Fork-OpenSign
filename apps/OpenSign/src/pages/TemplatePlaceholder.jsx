@@ -1956,7 +1956,7 @@ const TemplatePlaceholder = () => {
               >
                 <div className="h-full p-[20px] mb-2 text-base-content">
                   <p>{t("template-created-alert")}</p>
-                  <div className="h-[1px] w-full my-[15px] bg-[#9f9f9f]"></div>
+                  <div className="h-[1px] w-full my-[15px] bg-base-300"></div>
                   <div className="flex gap-1 flex-col md:flex-row">
                     <button
                       onClick={() => {
@@ -1977,7 +1977,7 @@ const TemplatePlaceholder = () => {
               >
                 <div className="h-full p-[20px]">
                   <p>{t("template-creation-alert-1")}</p>
-                  <div className="h-[1px] w-full my-[15px] bg-[#9f9f9f]"></div>
+                  <div className="h-[1px] w-full my-[15px] bg-base-300"></div>
                   <button
                     onClick={() => setIsShowEmail(false)}
                     type="button"

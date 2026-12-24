@@ -12,7 +12,7 @@ function RotateAlert(props) {
     >
       <div className="p-[20px] h-full">
         <p>{t("rotate-alert-mssg")}</p>
-        <div className="h-[1px]  w-full my-[15px] bg-[#9f9f9f]"></div>
+        <div className="h-[1px]  w-full my-[15px] bg-base-300"></div>
         <div className="flex gap-1">
           <button
             onClick={() => props.handleRemoveWidgets()}

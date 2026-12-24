@@ -26,7 +26,7 @@ const AddRoleModal = (props) => {
             {t("role-ex")}..
           </p>
           <div>
-            <div className="h-[1px] w-full bg-[#9f9f9f] mb-[10px]"></div>
+            <div className="h-[1px] w-full bg-base-300 mb-[10px]"></div>
             <button type="submit" className="op-btn op-btn-primary">
               {t("add")}
             </button>

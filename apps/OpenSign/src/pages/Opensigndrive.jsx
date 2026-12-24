@@ -456,10 +456,10 @@ function Opensigndrive() {
         <React.Fragment key={id}>
           <span
             onClick={() => handleRoute(id, folderData)}
-            className="text-[#a64b4e] font-normal cursor-pointer"
+            className="text-base-content font-semibold cursor-pointer"
           >
             {data.name}
-            <span className="text-[#a64b4e] font-extralight cursor-pointer mx-[4px]">
+            <span className="text-base-content/50 cursor-pointer mx-[4px]">
               &gt;
             </span>
           </span>
@@ -590,7 +590,7 @@ function Opensigndrive() {
       >
         <div className="h-full p-[20px] pb-[15px]">
           <p>{isAlert.alertMessage}</p>
-          <div className="h-[1px] bg-[#9f9f9f] w-full my-[15px]"></div>
+          <div className="h-[1px] bg-base-300 w-full my-[15px]"></div>
           <button
             onClick={() => setIsAlert({ isShow: false, alertMessage: "" })}
             type="button"
@@ -631,7 +631,7 @@ function Opensigndrive() {
                 onChange={(e) => handleFolderName(e)}
               />
               <span className="text-[red] text-[12px] mt-[6px]">{error}</span>
-              <div className="w-full h-[1px] bg-[#9f9f9f] my-[15px]"></div>
+              <div className="w-full h-[1px] bg-base-300 my-[15px]"></div>
               <div className="flex flex-row">
                 <button type="submit" className="op-btn op-btn-primary">
                   {t("add")}

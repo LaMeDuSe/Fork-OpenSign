@@ -206,7 +206,7 @@ function EmailComponent({
             <div className="mt-2">
               <button
                 type="button"
-                className="op-btn op-btn-secondary"
+                className="op-btn op-btn-primary"
                 onClick={() => emailList.length > 0 && sendEmail()}
               >
                 {t("send")}

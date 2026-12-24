@@ -3,6 +3,7 @@ import axios from "axios";
 import Parse from "parse";
 import getReplacedHashQuery from "../../constant/getReplacedHashQuery";
 import { useNavigate } from "react-router";
+import SignatureStroke from "../SignatureStroke";
 import Tooltip from "../../primitives/Tooltip";
 import { useTranslation } from "react-i18next";
 import { withSessionValidation } from "../../utils";
@@ -320,29 +321,21 @@ const DashboardCard = (props) => {
           : "cursor-default"
       }`}
     >
-      <div className="flex items-center justify-start gap-5 text-white">
-        <span className="rounded-full bg-base-300 bg-opacity-20 w-[60px] h-[60px] self-start flex justify-center items-center">
-          <i
-            className={`${
-              props.Icon ? props.Icon : "fa-light fa-info"
-            } text-[25px] lg:text-[30px]`}
-          ></i>
-        </span>
-
-        <div className="font-medium">
-          <div className="text-base lg:text-lg">
-            {t(`dashboard-card.${props.Label}`)}
-          </div>
-          <div className="text-2xl font-light">
-            {loading ? <div className="loader-01"></div> : setFormat(response)}
-          </div>
-        </div>
+      {/* the card that waits for the user's own signature carries the signing line */}
+      {props.Label === "Need your Signature" && (
+        <SignatureStroke className="absolute right-[32px] bottom-[24px] h-[104px] opacity-60 hidden lg:block" />
+      )}
+      <div className="flex items-center gap-2 text-[15px] font-medium">
+        <i className={props.Icon ? props.Icon : "fa-light fa-info"}></i>
+        {t(`dashboard-card.${props.Label}`)}
       </div>
-      <div className="text-xs absolute top-3 right-2">
+      <div className="mt-[40px] text-[60px] leading-none font-semibold tabular-nums">
+        {loading ? <div className="loader-01"></div> : setFormat(response)}
+      </div>
+      <div className="text-xs absolute top-4 right-4">
         <Tooltip
           id={props.Label}
-          iconColor={"white"}
-          message={t(`tour-mssg.${props.Label}`)}
+                    message={t(`tour-mssg.${props.Label}`)}
         />
       </div>
     </div>

@@ -1902,7 +1902,7 @@ function PdfRequestFiles(
                 >
                   <div className="h-full p-[20px]">
                     <p>{defaultSignAlert.alertMessage}</p>
-                    <div className="h-[1px] w-full my-[15px] bg-[#9f9f9f]"></div>
+                    <div className="h-[1px] w-full my-[15px] bg-base-300"></div>
                     {defaultSignImg ? (
                       <>
                         <button

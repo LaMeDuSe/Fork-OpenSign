@@ -405,7 +405,7 @@ function DropdownWidgetOption(props) {
               props.type === "checkbox" && props.isShowAdvanceFeature
                 ? "mb-[15px]"
                 : "my-[15px]"
-            } w-full h-[1px] bg-[#9f9f9f]`}
+            } w-full h-[1px] bg-base-300`}
           ></div>
 
 

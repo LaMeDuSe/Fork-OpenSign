@@ -35,7 +35,7 @@ const GetDashboard = (props) => {
           <div
             className={`${
               col?.widget?.bgColor ? col.widget.bgColor : "bg-[#2ed8b6]"
-            } op-card w-full h-[140px] px-3 pt-4 mb-3 shadow-md`}
+            } op-card w-full h-[176px] p-[24px] mb-[24px] overflow-hidden`}
             data-tut={col.widget.data.tourSection}
           >
             <Suspense
@@ -59,10 +59,8 @@ const GetDashboard = (props) => {
         return (
           <div data-tut={col.widget.data.tourSection}>
             <Suspense fallback={<div>please wait</div>}>
-              <div className="mb-3 md:mb-0">
-                <DashboardReport
-                  Record={col.widget}
-                />
+              <div className="mb-[24px] rounded-xl ring-1 ring-base-300">
+                <DashboardReport Record={col.widget} />
               </div>
             </Suspense>
           </div>
@@ -79,7 +77,7 @@ const GetDashboard = (props) => {
           <div
             className={`${
               col?.widget?.bgColor ? col.widget.bgColor : "bg-[#2ed8b6]"
-            } op-card w-full h-[140px] px-3 pt-4 mb-3 shadow-md"`}
+            } op-card w-full h-[176px] p-[24px] mb-[24px] overflow-hidden`}
           >
             <Suspense fallback={<div>please wait</div>}>
               <DashboardCard
@@ -95,10 +93,8 @@ const GetDashboard = (props) => {
       case "report": {
         return (
           <Suspense fallback={<div>please wait</div>}>
-            <div className="mb-3 md:mb-0">
-              <DashboardReport
-                Record={col.widget}
-              />
+            <div className="mb-[24px] rounded-xl ring-1 ring-base-300">
+              <DashboardReport Record={col.widget} />
             </div>
           </Suspense>
         );
@@ -109,23 +105,25 @@ const GetDashboard = (props) => {
   };
   return (
     <div>
-      <div className="mb-3">
-        <div
-          data-tut={"tourbutton"}
-          className="flex flex-col md:flex-row gap-4"
-        >
-          {buttonList.map((btn) => (
-            <Button
-              key={btn.label}
-              label={btn.label}
-              redirectType={btn.redirectType}
-              redirectId={btn.redirectId}
-              icon={btn.icon}
-            />
-          ))}
+      <div className="mb-[24px]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <h1 className="text-[28px] font-semibold">
+            {t("sidebar.Dashboard")}
+          </h1>
+          <div data-tut={"tourbutton"} className="flex gap-2">
+            {buttonList.map((btn) => (
+              <Button
+                key={btn.label}
+                label={btn.label}
+                redirectType={btn.redirectType}
+                redirectId={btn.redirectId}
+                icon={btn.icon}
+              />
+            ))}
+          </div>
         </div>
       </div>
-      <div className="grid grid-cols-12 w-full gap-x-4">
+      <div className="grid grid-cols-12 w-full gap-x-6">
         {props?.dashboard?.columns?.map((col, i) =>
           col.widget.data && col.widget.data.tourSection ? (
             <div key={i} className={col?.colsize}>

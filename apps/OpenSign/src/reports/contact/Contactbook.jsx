@@ -227,9 +227,9 @@ const Contactbook = (props) => {
         )}
         <div
           ref={titleRef}
-          className="flex flex-row items-center justify-between my-2 mx-3 text-[20px] md:text-[23px]"
+          className="flex flex-row items-center justify-between my-2 mx-3 text-xl"
         >
-          <div className="font-light">
+          <div className="font-semibold">
             {t(`report-name.Contactbook`)}{" "}
             {props.report_help && (
               <span className="text-xs md:text-[13px] font-normal">
@@ -266,7 +266,7 @@ const Contactbook = (props) => {
               className="cursor-pointer flex"
               onClick={() => handleContactFormModal()}
             >
-              <i className="fa-light fa-square-plus text-accent text-[30px] md:text-[32px]"></i>
+              <i className="fa-light fa-square-plus op-text-primary text-[24px]"></i>
             </div>
             {/* search icon/magnifer icon */}
             {titleElement?.width < 500 && (
@@ -305,7 +305,7 @@ const Contactbook = (props) => {
           }`}
         >
           <table className="op-table border-collapse w-full mb-4">
-            <thead className="text-[14px] text-center">
+            <thead className="text-left">
               <tr className="border-y-[1px]">
                 {props.heading?.map((item, index) => (
                   <React.Fragment key={index}>
@@ -336,7 +336,7 @@ const Contactbook = (props) => {
                 )}
               </tr>
             </thead>
-            <tbody className="text-[12px]">
+            <tbody className="text-[13px]">
               {props.List?.length > 0 &&
                 !props.searchLoader &&
                 currentList.map((item, index) => (
@@ -388,7 +388,7 @@ const Contactbook = (props) => {
                               <div className="text-lg font-normal text-base-content">
                                 {t("contact-delete-alert")}
                               </div>
-                              <hr className="bg-[#ccc] mt-3" />
+                              <hr className="bg-base-300 mt-3" />
                               <div className="flex items-center mt-3 gap-2 text-white">
                                 <button
                                   onClick={() => handleDelete(item)}

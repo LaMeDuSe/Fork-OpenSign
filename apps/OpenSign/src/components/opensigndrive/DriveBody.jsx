@@ -390,7 +390,7 @@ function DriveBody(props) {
         </tr>
       )
     ) : listType === "list" && data.Type === "Folder" ? (
-      <div className="relative w-[100px] h-[100px] mx-2 my-3">
+      <div className="relative w-[148px] h-[132px] m-[6px]">
         <ContextMenu.Root>
           <ContextMenu.Trigger className="flex flex-col justify-center items-center select-none-cls">
             {/* folder */}
@@ -401,12 +401,12 @@ function DriveBody(props) {
                   handleOnclikFolder(data);
                 }
               }}
-              className="cursor-pointer"
+              className="drive-tile"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 512 512"
-                className="w-[100px] h-[100px] fill-current"
+                className="w-10 h-10 fill-current"
               >
                 <path d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z" />
               </svg>
@@ -465,7 +465,7 @@ function DriveBody(props) {
         <HoverCard.Trigger asChild>
           <div>
             <ContextMenu.Root>
-              <div className="relative w-[100px] h-[100px] mx-2 my-3">
+              <div className="relative w-[148px] h-[132px] m-[6px]">
                 <ContextMenu.Trigger
                   asChild
                   className="flex flex-col justify-center items-center select-none-cls"
@@ -478,12 +478,12 @@ function DriveBody(props) {
                         checkPdfStatus(data);
                       }
                     }}
-                    className="cursor-pointer"
+                    className="drive-tile"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 384 512"
-                      className="w-[100px] h-[100px] fill-current op-text-primary"
+                      className="w-10 h-10 fill-current op-text-primary"
                     >
                       <path d="M374.629 150.627L233.371 9.373C227.371 3.371 219.23 0 210.746 0H64C28.652 0 0 28.652 0 64V448C0 483.345 28.652 512 64 512H320C355.348 512 384 483.345 384 448V173.254C384 164.767 380.629 156.629 374.629 150.627ZM224 22.629L361.375 160H248C234.781 160 224 149.234 224 136V22.629ZM368 448C368 474.467 346.469 496 320 496H64C37.531 496 16 474.467 16 448V64C16 37.533 37.531 16 64 16H208V136C208 158.062 225.938 176 248 176H368V448ZM96 264C96 268.406 99.594 272 104 272H280C284.406 272 288 268.406 288 264S284.406 256 280 256H104C99.594 256 96 259.594 96 264ZM280 320H104C99.594 320 96 323.594 96 328S99.594 336 104 336H280C284.406 336 288 332.406 288 328S284.406 320 280 320ZM280 384H104C99.594 384 96 387.594 96 392S99.594 400 104 400H280C284.406 400 288 396.406 288 392S284.406 384 280 384Z" />
                     </svg>
@@ -599,7 +599,7 @@ function DriveBody(props) {
     <>
       {props.isList ? (
         <div className="container" style={{ overflowX: "auto" }}>
-          <Table striped bordered hover>
+          <Table hover>
             <thead>
               <tr>
                 <th>{t("report-heading.Name")}</th>
@@ -649,7 +649,7 @@ function DriveBody(props) {
             <p>{t("delete-document-alert")}</p>
           )}
 
-          <div className="h-[1px] w-full bg-[#9f9f9f] my-[15px]"></div>
+          <div className="h-[1px] w-full bg-base-300 my-[15px]"></div>
           <button
             onClick={() => {
               if (isDeleteDoc.deleteType) {

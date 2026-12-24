@@ -72,7 +72,7 @@ const fontOptions = [
 ];
 const textInputcls =
   "op-input op-input-bordered op-input-sm focus:outline-none text-base-content hover:border-base-content w-full text-xs";
-const isTabCls = "bg-[#1B1464] text-white rounded-[15px] px-[10px] py-[4px]";
+const isTabCls = "bg-base-100 text-base-content font-medium shadow-sm";
 
 function WidgetsValueModal(props) {
   const dispatch = useDispatch();
@@ -1343,11 +1343,11 @@ function WidgetsValueModal(props) {
               <>
                 <div className="text-base-content rounded-[4px] tabWidth">
                   {/* Render All Tabs  */}
-                  <div className="ml-3 flex justify-start gap-4 text-[11px] md:text-base my-[3px]">
+                  <div className="flex w-full gap-1 text-xs md:text-sm p-[4px]">
                     {Tabs.filter((tab) => tab.show).map((tab) => (
-                      <div key={tab.id}>
+                      <div key={tab.id} className="flex-1">
                         <span
-                          className={`${isTab === tab.id && isTabCls} ml-[2px] cursor-pointer`}
+                          className={`${isTab === tab.id ? isTabCls : "text-base-content/60 hover:text-base-content"} block text-center rounded-md px-2 py-1.5 cursor-pointer transition-colors`}
                           onClick={tab.onClick}
                         >
                           {tab.label}

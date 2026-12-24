@@ -1,9 +1,255 @@
+@font-face {
+  font-family: "Figtree";
+  src: url("./assets/fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("./assets/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
   background-color: white;
+  font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Text placed on the PDF keeps its original font, so previews keep matching the signed file. */
+#container {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+/* In this layer, Tailwind utilities on an element still win over these defaults. */
+@layer components {
+  .op-btn {
+    @apply font-medium shadow-none;
+  }
+
+  .op-btn:where(:not(.op-btn-sm, .op-btn-xs, .op-btn-circle, .op-btn-square)) {
+    height: 2.5rem;
+    min-height: 2.5rem;
+  }
+
+  .op-btn:active:focus,
+  .op-btn:active:hover {
+    transform: scale(0.98);
+    animation: none;
+  }
+
+  /* one filled button per view: secondary actions are outlined */
+  .op-btn-secondary,
+  .op-btn-info,
+  .op-btn-neutral {
+    @apply bg-base-100 text-base-content border-base-300;
+  }
+
+  .op-btn-secondary:hover,
+  .op-btn-info:hover,
+  .op-btn-neutral:hover {
+    @apply bg-base-200 text-base-content border-base-300;
+  }
+
+  .op-input,
+  .op-select,
+  .op-textarea,
+  .op-file-input {
+    @apply rounded-lg;
+  }
+
+  .op-file-input::file-selector-button {
+    text-transform: none;
+    @apply bg-base-200 text-base-content border-base-300 font-medium;
+  }
+
+  .op-checkbox {
+    border-radius: 0.25rem;
+  }
+
+  .op-toggle {
+    border-radius: 999px;
+  }
+
+  .op-modal-box {
+    @apply rounded-xl shadow-xl;
+  }
+
+  .op-table :where(tbody td) {
+    @apply py-3;
+  }
+
+  .op-table :where(thead) {
+    @apply text-xs font-medium text-base-content/60;
+  }
+
+  .op-table :where(tbody tr) {
+    @apply border-base-300 transition-colors;
+  }
+
+  .op-table :where(tbody tr:hover) {
+    @apply bg-base-200/60;
+  }
+
+  .nav-active,
+  .nav-active:hover {
+    @apply bg-primary/10 text-primary font-medium;
+  }
+}
+
+/* Focus ring for fields: their markup removes the browser outline. */
+.op-input:focus,
+.op-select:focus,
+.op-textarea:focus,
+.op-file-input:focus {
+  @apply border-primary;
+  box-shadow: 0 0 0 3px var(--fallback-p, oklch(var(--p) / 0.15));
+}
+
+form label.block,
+fieldset label.block {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-bottom: 0.375rem;
+}
+
+/* The markup sets 12px on every field and 16px radius shadows on every card; lighten both here. */
+.op-input.text-xs {
+  font-size: 0.8125rem;
+}
+
+.op-input-sm,
+.op-select-sm,
+.op-file-input-sm {
+  height: 2.25rem;
+  min-height: 2.25rem;
+}
+
+/* The page is already one raised sheet, so page-level cards sit flat on it. */
+.op-card,
+.rounded-box:is(.shadow, .shadow-md, .shadow-lg) {
+  @apply rounded-xl;
+  box-shadow: none;
+}
+
+.op-card:not(.shadow-lg) {
+  box-shadow: 0 0 0 1px var(--fallback-b3, oklch(var(--b3) / 1));
+}
+
+@media (min-width: 768px) {
+  .page-sheet {
+    border-width: 1px 0 0 1px;
+    border-top-left-radius: 1rem;
+  }
+}
+
+.op-modal {
+  background-color: rgb(18 14 60 / 0.35);
+}
+
+.op-modal-box {
+  animation: rise 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* The native file input accepts drops, so give it a drop zone's size. */
+.op-file-input.file-drop {
+  height: 6.5rem;
+  padding: 1.75rem 1.25rem;
+  border-style: dashed;
+  cursor: pointer;
+  @apply bg-base-200 rounded-xl text-sm;
+}
+
+.op-file-input.file-drop:hover {
+  @apply border-primary;
+}
+
+.op-file-input.file-drop::file-selector-button {
+  height: 2.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  @apply bg-primary text-primary-content;
+}
+
+.drive-tile {
+  width: 148px;
+  height: 132px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  cursor: pointer;
+  @apply rounded-xl bg-base-200 transition-colors;
+}
+
+.drive-tile:hover {
+  @apply bg-base-300;
+}
+
+/* Icon-only row actions stay quiet; buttons with a label (Sign) keep their fill. */
+.op-table td > div .op-btn-primary:not(:has(span), dialog *) {
+  @apply bg-primary/10 text-primary border-transparent;
+}
+
+.op-table td > div .op-btn-primary:not(:has(span), dialog *):hover {
+  @apply bg-primary text-primary-content;
+}
+
+[data-theme="opensigndark"] {
+  .nav-active,
+  .nav-active:hover {
+    @apply bg-base-300 text-base-content;
+  }
+
+  .op-link-primary,
+  .op-text-primary,
+  .op-table td > div .op-btn-primary:not(:has(span), dialog *) {
+    @apply text-accent;
+  }
+
+  main .border-b,
+  main .border-y-\[1px\] {
+    @apply border-base-300;
+  }
+
+  /* the wordmark is navy, unreadable on dark */
+  .app-logo {
+    @apply bg-white rounded-md px-2 py-0.5;
+  }
+}
+
+@keyframes signature-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.signature-draw {
+  stroke-dasharray: 1;
+  animation: signature-draw 1.8s 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-modal-box,
+  .signature-draw {
+    animation: none;
+  }
 }
 
 /* Custom CSS to hide scrollbar */

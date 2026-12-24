@@ -300,8 +300,8 @@ const UserList = () => {
                   {isAlert.msg && (
                     <Alert type={isAlert.type}>{isAlert.msg}</Alert>
                   )}
-                  <div className="flex flex-row items-center justify-between my-2 mx-3 text-[20px] md:text-[23px]">
-                    <div className="font-light">
+                  <div className="flex flex-row items-center justify-between my-2 mx-3 text-xl">
+                    <div className="font-semibold">
                       {t("report-name.Users")}{" "}
                       <span className="text-xs md:text-[13px] font-normal">
                         <Tooltip message={t("users-from-teams")} />
@@ -312,13 +312,13 @@ const UserList = () => {
                         className="cursor-pointer"
                         onClick={() => handleModal("form")}
                       >
-                        <i className="fa-light fa-square-plus text-accent text-[30px] md:text-[40px]"></i>
+                        <i className="fa-light fa-square-plus op-text-primary text-[24px]"></i>
                       </div>
                     </div>
                   </div>
                   <div className="w-full overflow-x-auto">
                     <table className="op-table border-collapse w-full mb-[50px]">
-                      <thead className="text-[14px]">
+                      <thead className="text-left">
                         <tr className="border-y-[1px]">
                           {heading?.map((item, index) => (
                             <th key={index} className="px-4 py-2">
@@ -333,7 +333,7 @@ const UserList = () => {
                         </tr>
                       </thead>
                       {userList?.length > 0 && (
-                        <tbody className="text-[12px]">
+                        <tbody className="text-[13px]">
                           {currentList.map((item, index) => (
                             <tr className="border-y-[1px]" key={index}>
                               {heading.includes("Sr.No") && (
@@ -384,7 +384,7 @@ const UserList = () => {
                                             : t("deactivate")}{" "}
                                           {t("this-user")}?
                                         </div>
-                                        <hr className="bg-[#ccc] mt-4 " />
+                                        <hr className="bg-base-300 mt-4 " />
                                         <div className="flex items-center mt-3 gap-2 text-white">
                                           <button
                                             onClick={() =>
@@ -433,7 +433,7 @@ const UserList = () => {
                                             >
                                               <i className={act.btnIcon}></i>
                                               {act.btnLabel && (
-                                                <span className="uppercase font-medium">
+                                                <span className="font-medium">
                                                   {t(
                                                     `btnLabel.${act.btnLabel}`
                                                   )}

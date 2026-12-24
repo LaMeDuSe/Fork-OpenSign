@@ -2113,7 +2113,7 @@ function PlaceHolderSign() {
               >
                 <div className="h-[100%] p-[20px]">
                   <p>{t("placeholder-alert-7")}</p>
-                  <div className="w-full h-[1px] bg-[#9f9f9f] my-[15px]"></div>
+                  <div className="w-full h-[1px] bg-base-300 my-[15px]"></div>
                   <button
                     onClick={() => setIsShowEmail(false)}
                     type="button"
@@ -2393,7 +2393,7 @@ function PlaceHolderSign() {
       >
         <div className="h-[100%] p-[20px] text-base-content">
           <p>{isAlreadyPlace.message}</p>
-          <div className="h-[1px] w-full my-[15px] bg-[#9f9f9f]"></div>
+          <div className="h-[1px] w-full my-[15px] bg-base-300"></div>
           <button
             onClick={() => handleRecipientSign()}
             type="button"

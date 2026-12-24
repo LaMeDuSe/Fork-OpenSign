@@ -1395,7 +1395,7 @@ function SignYourSelf() {
                 >
                   <div className="p-[20px] h-full text-base-content">
                     <p>{showAlreadySignDoc.mssg}</p>
-                    <div className="h-[1px] w-full my-[15px] bg-[#9f9f9f]"></div>
+                    <div className="h-[1px] w-full my-[15px] bg-base-300"></div>
                     <button
                       className="op-btn op-btn-ghost text-base-content shadow-md"
                       onClick={() => setShowAlreadySignDoc({ status: false })}

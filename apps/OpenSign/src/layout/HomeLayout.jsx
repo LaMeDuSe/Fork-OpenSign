@@ -196,11 +196,11 @@ const HomeLayout = () => {
             {/* MAIN (includes both content + footer in one scrollable column) */}
             <main
               id="renderList"
-              className="flex-1 overflow-auto transition-all duration-300 ease-in-out"
+              className="page-sheet flex-1 min-w-0 bg-base-100 text-base-content border-base-300 overflow-auto transition-all duration-300 ease-in-out"
             >
               <div className="flex flex-col min-h-full">
                 {/* your page content */}
-                <div className="p-3">{<Outlet />}</div>
+                <div className="p-3 md:p-6">{<Outlet />}</div>
                 {/* sticky-but-scrollable footer */}
                 <div className="mt-auto z-30">
                   <Footer />

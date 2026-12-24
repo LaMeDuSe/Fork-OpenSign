@@ -14,23 +14,23 @@ const Submenu = ({ item, closeSidebar, toggleSubmenu, submenuOpen }) => {
     <li role="none" className="my-0.5">
       <button
         onClick={() => toggleSubmenu(item.title)}
-        className="flex gap-x-5 items-center justify-start text-left p-3 text-base-content hover:text-base-content focus:bg-base-300 hover:bg-base-300 hover:no-underline focus:outline-none"
+        className="flex gap-x-3 items-center justify-start text-left box-border h-9 px-3 text-base-content/80 hover:text-base-content hover:bg-base-300/60 hover:no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         aria-expanded={submenuOpen}
         aria-haspopup="true"
         aria-controls={`submenu-${title}`}
       >
-        <span className="w-[20px] h-[20px] flex justify-center">
-          <i className={`${icon} text-[20px]`}></i>
+        <span className="w-5 flex justify-center">
+          <i className={`${icon} text-base`}></i>
         </span>
         <div className="flex justify-between items-center w-full">
-          <span className="flex items-center mb-0.5">
+          <span className="truncate">
             {t(`sidebar.${item.title}`, { appName })}
           </span>
           <i
             className={`${
               submenuOpen[item.title]
-                ? "fa-light fa-angle-down"
-                : "fa-light fa-angle-right"
+                ? "fa-light fa-angle-down text-xs"
+                : "fa-light fa-angle-right text-xs"
             }`}
             aria-hidden="true"
           ></i>
@@ -47,19 +47,19 @@ const Submenu = ({ item, closeSidebar, toggleSubmenu, submenuOpen }) => {
                     : `/${childItem.objectId}`
                 }
                 className={({ isActive }) =>
-                  `${isActive && selectedMenu ? "bg-base-300 text-base-content" : ""} pl-4 flex items-center gap-x-5 py-2 text-sm cursor-pointer text-base-content hover:text-base-content focus:bg-base-300 hover:bg-base-300 hover:no-underline focus:outline-none`
+                  `${isActive && selectedMenu ? "nav-active" : ""} flex gap-x-3 items-center justify-start text-left box-border h-9 px-3 text-base-content/80 hover:text-base-content hover:bg-base-300/60 hover:no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer`
                 }
                 onClick={() => closeSidebar(childItem.title)}
                 role="menuitem"
                 tabIndex={submenuOpen ? 0 : -1}
               >
-                <span className="w-[18px] h-[18px] flex justify-center">
+                <span className="w-5 flex justify-center">
                   <i
-                    className={`${childItem.icon} text-[18px]`}
+                    className={`${childItem.icon} text-sm`}
                     aria-hidden="true"
                   ></i>
                 </span>
-                <span className="mb-0.5">
+                <span className="truncate">
                   {t(`sidebar.${item.title}-Children.${childItem.title}`, {
                     appName: drivename
                   })}

@@ -72,7 +72,7 @@ const ModalUi = ({
             {showHeader && (
               <>
                 {title && (
-                  <h3 className="text-base-content text-left font-bold text-lg pt-[15px] px-[20px]">
+                  <h3 className="text-base-content text-left font-semibold text-lg pt-[15px] px-[20px]">
                     {title}
                     {helpText && (
                       <span className="ml-0.5 text-sm font-medium">

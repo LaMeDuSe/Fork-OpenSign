@@ -300,7 +300,7 @@ const ImportContact = ({ setLoader, onImport, showAlert }) => {
           </div>
         )}
       </div>
-      <div className="h-[1px] w-full my-[15px] bg-[#9f9f9f]"></div>
+      <div className="h-[1px] w-full my-[15px] bg-base-300"></div>
       <button type="submit" className="op-btn op-btn-primary">
         {t("import")}
       </button>

@@ -25,7 +25,7 @@ function AgreementContent(props) {
           <span className="mt-2">
             {t("term-cond-p1", { appName: appName })}
           </span>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h1")}</h2>
           <span className="mt-2">
             {t("term-cond-p2", { appName: appName })}
@@ -34,7 +34,7 @@ function AgreementContent(props) {
             <li>{t("term-cond-p3", { appName: appName })}</li>
             <li>{t("term-cond-p4")}</li>
           </ul>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h2")}</h2>
           <span className="mt-2">{t("term-cond-p5")}</span>
           <ul className={ulStyle}>
@@ -42,14 +42,14 @@ function AgreementContent(props) {
             <li>{t("term-cond-p7", { appName: appName })}</li>
             <li>{t("term-cond-p8")}</li>
           </ul>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h3")}</h2>
           <span className="mt-2">{t("term-cond-p9")}</span>
           <ul className={ulStyle}>
             <li>{t("term-cond-p10")}</li>
             <li>{t("term-cond-p11")}</li>
           </ul>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h4")}</h2>
           <span className="mt-2">
             {t("term-cond-p12", { appName: appName })}
@@ -60,11 +60,11 @@ function AgreementContent(props) {
             <li>{t("term-cond-p15")}</li>
           </ul>
           <span>{t("term-cond-p16", { appName: appName })}</span>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h5")}</h2>
           <p>{t("term-cond-p17", { appName: appName })}</p>
           <p className="mt-2">{t("term-cond-p18")}</p>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h6")}</h2>
           <span className="mt-2">{t("term-cond-p19")}</span>
           <ul className={ulStyle}>
@@ -72,7 +72,7 @@ function AgreementContent(props) {
             <li>{t("term-cond-p21")}</li>
             <li>{t("term-cond-p22", { appName: appName })}</li>
           </ul>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h7")}</h2>
           <span className="mt-2">
             {t("term-cond-p23", { appName: appName })}
@@ -81,21 +81,21 @@ function AgreementContent(props) {
             <li>{t("term-cond-p24")}</li>
             <li>{t("term-cond-p25")}</li>
           </ul>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h8")}</h2>
           <span className="mt-2">
             {t("term-cond-p26", { appName: appName })}
           </span>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <h2 className={h2Style}>{t("term-cond-h9")}</h2>
           <span className="mt-2">
             {t("term-cond-p27", { appName: appName })}
           </span>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <span className="mt-2 font-medium">
             {t("term-cond-p28", { appName: appName })}
           </span>
-              <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+              <hr className="bg-base-300 w-full my-[15px]" />
               <span className="mt-2">
                 {t("term-cond-p29", { appName: appName })}
               </span>
@@ -109,7 +109,7 @@ function AgreementContent(props) {
 
               <span>{t("term-cond-p30")}</span>
               <span className="font-medium"> support@lameduse.net </span>
-          <hr className="bg-[#9f9f9f] w-full my-[15px]" />
+          <hr className="bg-base-300 w-full my-[15px]" />
           <div className="mt-6 flex justify-start gap-2">
             <button
               onClick={() => handleOnclick()}

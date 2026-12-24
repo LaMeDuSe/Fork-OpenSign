@@ -47,7 +47,7 @@ const Footer = () => {
   };
   return (
     <>
-      <footer className="op-footer op-footer-center py-3 bg-base-300 text-base-content text-center text-[13px]">
+      <footer className="op-footer op-footer-center py-[16px] text-base-content/60 text-center text-xs">
         <aside>
           <p>
             {t("all-right")} &copy; {new Date().getFullYear()} &nbsp;
@@ -61,7 +61,7 @@ const Footer = () => {
       <button
         className={`${
           showButton ? "block" : "hidden"
-        } fixed bottom-4 right-4 px-3 p-2 text-xl op-bg-secondary text-white rounded focus:outline-none`}
+        } fixed bottom-4 right-4 px-3 p-2 text-lg op-bg-primary text-white rounded-lg focus:outline-none`}
         onClick={scrollToTop}
       >
         <i className="fa-light fa-angle-up"></i>

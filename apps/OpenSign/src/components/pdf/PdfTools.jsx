@@ -205,7 +205,7 @@ function PdfTools(props) {
         {!props.isDisableEditTools && (
           <>
             <span
-              className="bg-gray-50 px-[4px] 2xl:py-[10px] cursor-pointer"
+              className="bg-base-100 hover:bg-base-200 rounded-md mx-1 py-1 2xl:py-2 cursor-pointer transition-colors"
               onClick={() => mergePdfInputRef.current.click()}
               title={t("add-pages")}
             >
@@ -216,56 +216,56 @@ function PdfTools(props) {
                 ref={mergePdfInputRef}
                 onChange={handleFileUpload}
               />
-              <i className="fa-light fa-plus text-gray-500 2xl:text-[25px]"></i>
+              <i className="fa-light fa-plus text-base-content/70 text-sm 2xl:text-lg"></i>
             </span>
             <span
-              className="bg-gray-50 px-[4px] 2xl:py-[10px] cursor-pointer"
+              className="bg-base-100 hover:bg-base-200 rounded-md mx-1 py-1 2xl:py-2 cursor-pointer transition-colors"
               onClick={handleDeletePage}
               title={t("delete-page")}
             >
-              <i className="fa-light fa-trash text-gray-500 2xl:text-[25px]"></i>
+              <i className="fa-light fa-trash text-base-content/70 text-sm 2xl:text-lg"></i>
             </span>
             <span
-              className="bg-gray-50 px-[4px] 2xl:py-[10px] cursor-pointer"
+              className="bg-base-100 hover:bg-base-200 rounded-md mx-1 py-1 2xl:py-2 cursor-pointer transition-colors"
               onClick={handleReorderPages}
               title={t("reorder-pages")}
             >
-              <i className="fa-light fa-list-ol text-gray-500 2xl:text-[25px]"></i>
+              <i className="fa-light fa-list-ol text-base-content/70 text-sm 2xl:text-lg"></i>
             </span>
           </>
         )}
         <span
-          className="bg-gray-50 px-[4px] 2xl:py-[10px] cursor-pointer"
+          className="bg-base-100 hover:bg-base-200 rounded-md mx-1 py-1 2xl:py-2 cursor-pointer transition-colors"
           onClick={handleZoomIn}
           title={t("zoom-in")}
         >
-          <i className="fa-light fa-magnifying-glass-plus text-gray-500 2xl:text-[25px]"></i>
+          <i className="fa-light fa-magnifying-glass-plus text-base-content/70 text-sm 2xl:text-lg"></i>
         </span>
 
         {!props.isDisableEditTools && (
           <>
             <span
-              className="bg-gray-50 px-[4px] 2xl:py-[10px] cursor-pointer"
+              className="bg-base-100 hover:bg-base-200 rounded-md mx-1 py-1 2xl:py-2 cursor-pointer transition-colors"
               onClick={handleRotate}
               title={t("rotate-right")}
             >
-              <i className="fa-light fa-rotate-right text-gray-500 2xl:text-[25px]"></i>
+              <i className="fa-light fa-rotate-right text-base-content/70 text-sm 2xl:text-lg"></i>
             </span>
             <span
-              className="bg-gray-50 px-[4px] 2xl:py-[10px] cursor-pointer"
+              className="bg-base-100 hover:bg-base-200 rounded-md mx-1 py-1 2xl:py-2 cursor-pointer transition-colors"
               title={t("rotate-left")}
               onClick={handleAntiRotate}
             >
-              <i className="fa-light fa-rotate-left text-gray-500 2xl:text-[25px]"></i>
+              <i className="fa-light fa-rotate-left text-base-content/70 text-sm 2xl:text-lg"></i>
             </span>
           </>
         )}
         <span
-          className="bg-gray-50 px-[4px] 2xl:py-[10px] cursor-pointer"
+          className="bg-base-100 hover:bg-base-200 rounded-md mx-1 py-1 2xl:py-2 cursor-pointer transition-colors"
           onClick={handleZoomOut}
           title={t("zoom-out")}
         >
-          <i className="fa-light fa-magnifying-glass-minus text-gray-500 2xl:text-[30px]"></i>
+          <i className="fa-light fa-magnifying-glass-minus text-base-content/70 text-sm 2xl:text-lg"></i>
         </span>
       </span>
 
@@ -277,7 +277,7 @@ function PdfTools(props) {
         <div className="h-[100%] p-[20px]">
           <p className="font-medium text-base-content">{t("delete-alert-2")}</p>
           <p className="pt-3 text-base-content">{t("delete-note")}</p>
-          <div className="h-[1px] bg-[#9f9f9f] w-full my-[15px]"></div>
+          <div className="h-[1px] bg-base-300 w-full my-[15px]"></div>
           <button
             onClick={() => handleDetelePage()}
             type="button"

@@ -475,7 +475,7 @@ function UserProfile() {
               </button>
               <button
                 onClick={() => handleDeleteAccountBtn()}
-                className="op-link op-link-accent text-sm mx-2"
+                className="op-link text-error text-sm mx-2"
               >
                 {t("delete-account")}
               </button>

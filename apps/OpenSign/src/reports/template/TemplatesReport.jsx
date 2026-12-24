@@ -1088,12 +1088,12 @@ const TemplatesReport = (props) => {
         )}
         <div
           ref={titleRef}
-          className="flex flex-row items-center justify-between my-2 mx-3 text-[20px] md:text-[23px]"
+          className="flex flex-row items-center justify-between my-2 mx-3 text-xl"
         >
-          <div className="font-light">
+          <div className="font-semibold">
             {t(`report-name.${props.ReportName}`)}{" "}
             <sup className="cursor-pointer" onClick={() => setIsTour(true)}>
-              <i className="border-[#33bbff] text-[#33bbff] fa-light fa-question rounded-full border-[1px] py-[1.5px] px-[4px] text-[13px]"></i>
+              <i className="border-current opacity-50 fa-light fa-question rounded-full border-[1px] py-[1.5px] px-[4px] text-[11px]"></i>
             </sup>
           </div>
           <div className="flex flex-row justify-center items-center gap-3 mb-2">
@@ -1116,7 +1116,7 @@ const TemplatesReport = (props) => {
               className="cursor-pointer flex"
               onClick={() => navigate("/form/template")}
             >
-              <i className="cursor-pointer fa-light fa-square-plus text-accent text-[30px] md:text-[32px]"></i>
+              <i className="cursor-pointer fa-light fa-square-plus op-text-primary text-[24px]"></i>
             </div>
             {/* search icon/magnifer icon  */}
             {titleElement?.width < 500 && (
@@ -1166,7 +1166,7 @@ const TemplatesReport = (props) => {
           }`}
         >
           <table className="op-table border-collapse w-full mb-4">
-            <thead className="text-[14px] text-center">
+            <thead className="text-left">
               <tr className="border-y-[1px]">
                 {props.heading?.map((item, i) => (
                   <th key={i} className="p-2">
@@ -1181,7 +1181,7 @@ const TemplatesReport = (props) => {
                 )}
               </tr>
             </thead>
-            <tbody className="text-[12px]">
+            <tbody className="text-[13px]">
               {props.List?.length > 0 &&
                 !props.searchLoader &&
                 currentList.map((item, index) => (
@@ -1231,7 +1231,7 @@ const TemplatesReport = (props) => {
                                 >
                                   <i className={act.btnIcon}></i>
                                   {act.btnLabel && (
-                                    <span className="uppercase font-medium">
+                                    <span className="font-medium">
                                       {
                                             `${t(`btnLabel.${act.btnLabel}`)}`
                                       }
@@ -1373,7 +1373,7 @@ const TemplatesReport = (props) => {
                             <div className="text-lg font-normal text-base-content">
                               {t("delete-document-alert")}
                             </div>
-                            <hr className="bg-[#ccc] mt-4" />
+                            <hr className="bg-base-300 mt-4" />
                             <div className="flex items-center mt-3 gap-2 text-white">
                               <button
                                 onClick={() => handleDelete(item)}

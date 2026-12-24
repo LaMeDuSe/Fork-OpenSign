@@ -16,21 +16,21 @@ function Signedby(props) {
         {props.isSelfSign ? t("user") : t("signed-by")}
       </div>
       <div className="mt-[2px] bg-base-100">
-        <div className="bg-[#93a3db] rounded-xl mx-1 flex flex-row items-center py-[10px]">
-          <div className="bg-[#576081] flex w-[30px] h-[30px] rounded-full justify-center items-center mx-1">
+        <div className="bg-base-200 rounded-lg mx-1 flex flex-row items-center py-[10px]">
+          <div className="op-bg-primary flex w-[30px] h-[30px] rounded-full justify-center items-center mx-1">
             <span className="text-[12px] text-center font-bold text-white uppercase">
               {getFirstLetter(props.pdfDetails)}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[12px] font-bold text-[#424242] w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
+            <span className="text-[12px] font-semibold text-base-content w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
               {props.isSelfSign
                 ? (props.pdfDetails?.Signers &&
                     props.pdfDetails?.Signers[0]?.Name) ||
                   "User"
                 : props.pdfDetails.ExtUserPtr.Name || "User"}
             </span>
-            <span className="text-[10px] font-medium text-[#424242] w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
+            <span className="text-[10px] text-base-content/60 w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
               {props.isSelfSign
                 ? (props.pdfDetails?.Signers &&
                     props.pdfDetails?.Signers[0]?.Email) ||

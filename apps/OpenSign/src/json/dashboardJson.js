@@ -3,11 +3,11 @@ const dashboardJson = [
     id: "35KBoSgoAK",
     columns: [
       {
-        colsize: "col-span-12 md:col-span-6 lg:col-span-6",
+        colsize: "col-span-12 md:col-span-7",
         widget: {
           type: "Card",
           icon: "fa-light fa-signature",
-          bgColor: "op-bg-primary",
+          bgColor: "op-bg-primary text-primary-content",
           label: "Need your Signature",
           description: null,
           data: {
@@ -24,11 +24,11 @@ const dashboardJson = [
         }
       },
       {
-        colsize: "col-span-12 md:col-span-6 lg:col-span-6",
+        colsize: "col-span-12 md:col-span-5",
         widget: {
           type: "Card",
           icon: "fa-light fa-sign-out-alt",
-          bgColor: "op-bg-secondary",
+          bgColor: "bg-base-100 text-base-content",
           label: "Out for signatures",
           description: null,
           data: {

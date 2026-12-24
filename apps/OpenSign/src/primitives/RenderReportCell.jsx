@@ -62,7 +62,7 @@ export const RenderReportCell = ({
       return (
         <td
           key={col}
-          className="p-2 text-center cursor-pointer"
+          className="p-2 text-left cursor-pointer"
           onClick={() => handleItemClick(col, rowData?.DeclineReason)}
         >
           {rowData?.DeclineReason?.length > 25
@@ -72,7 +72,7 @@ export const RenderReportCell = ({
       );
     case "Note":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           <p
             className="truncate w-[100px] cursor-pointer"
             onClick={() => handleItemClick(col, rowData?.Note)}
@@ -83,14 +83,14 @@ export const RenderReportCell = ({
       );
     case "Folder":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.Folder?.Name ||
             t("sidebar.OpenSign™ Drive", { appName: drivename })}
         </td>
       );
     case "File":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           <button
             onClick={() => handleDownload(rowData)}
             className="op-link op-link-primary"
@@ -102,49 +102,49 @@ export const RenderReportCell = ({
       );
     case "Owner":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.ExtUserPtr?.Name || "-"}
         </td>
       );
     case "Time to complete (Days)":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.TimeToCompleteDays || "-"}
         </td>
       );
     case "Notify on signatures":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.NotifyOnSignatures?.toString() || "-"}
         </td>
       );
     case "Enable Tour":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.IsTourEnabled?.toString() || "-"}
         </td>
       );
     case "Redirect url":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.RedirectUrl?.toString() || "-"}
         </td>
       );
     case "Created Date":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.createdAt ? formatDateToDdMmmYyyy(rowData?.createdAt) : "-"}
         </td>
       );
     case "Updated Date":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.updatedAt ? formatDateToDdMmmYyyy(rowData?.updatedAt) : "-"}
         </td>
       );
     case "Expiry Date":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.ExpiryDate
             ? formatDateToDdMmmYyyy(rowData?.ExpiryDate?.iso)
             : "-"}
@@ -152,7 +152,7 @@ export const RenderReportCell = ({
       );
     case "Sent Date":
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {rowData?.DocSentAt
             ? formatDateToDdMmmYyyy(rowData?.DocSentAt?.iso)
             : "-"}
@@ -169,9 +169,9 @@ export const RenderReportCell = ({
       );
     default:
       return (
-        <td key={col} className="p-2 text-center">
+        <td key={col} className="p-2 text-left">
           {Array.isArray(rowData[col]) ? (
-            <div className="flex flex-row flex-wrap gap-1 justify-center">
+            <div className="flex flex-row flex-wrap gap-1 justify-start">
               {rowData[col].map((x, i) => (
                 <span key={i}>{formatRow(x)}</span>
               ))}

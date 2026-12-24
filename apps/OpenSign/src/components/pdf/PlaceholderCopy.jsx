@@ -516,7 +516,7 @@ function PlaceholderCopy(props) {
           </div>
         )}
 
-        <div className="flex flex-row bg-[#9f9f9f] w-full my-[15px]" />
+        <div className="flex flex-row bg-base-300 w-full my-[15px]" />
 
         <button
           onClick={() => {

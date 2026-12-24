@@ -161,9 +161,9 @@ function CustomizeMail(props) {
             </div>
 
             <div className="flex justify-center items-center mt-3">
-              <span className="h-[1px] w-[20%] bg-[#ccc]"></span>
+              <span className="h-[1px] w-[20%] bg-base-300"></span>
               <span className="ml-[5px] mr-[5px]">{t("or")}</span>
-              <span className="h-[1px] w-[20%] bg-[#ccc]"></span>
+              <span className="h-[1px] w-[20%] bg-base-300"></span>
             </div>
             <div className="my-3">{props?.handleShareList()}</div>
             <p id="copyUrl" ref={props?.copyUrlRef} className="hidden"></p>

@@ -64,7 +64,7 @@ function TextFontSetting(props) {
           </div>
         </div>
 
-        <div className="h-[1px] bg-[#9f9f9f] w-full mt-[15px] mb-2"></div>
+        <div className="h-[1px] bg-base-300 w-full mt-[15px] mb-2"></div>
         <button
           onClick={() => props.handleSaveFontSize()}
           type="button"

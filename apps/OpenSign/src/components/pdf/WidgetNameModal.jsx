@@ -472,7 +472,7 @@ const WidgetNameModal = (props) => {
         )}
 
 
-        <div className="h-[1px] w-full mb-[16px] bg-[#b7b3b3]"></div>
+        <div className="h-[1px] w-full mb-[16px] bg-base-300"></div>
         <button type="submit" className="op-btn op-btn-primary">
           {t("save")}
         </button>

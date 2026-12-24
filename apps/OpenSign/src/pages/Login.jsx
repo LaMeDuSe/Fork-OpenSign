@@ -3,12 +3,9 @@ import Parse from "parse";
 import { useDispatch } from "react-redux";
 import axios from "axios";
 import { NavLink, useNavigate, useLocation } from "react-router";
-import login_img from "../assets/images/login_img.svg";
-import { useWindowSize } from "../hook/useWindowSize";
+import AuthLayout from "../components/AuthLayout";
 import ModalUi from "../primitives/ModalUi";
-import {
-  emailRegex,
-} from "../constant/const";
+import { emailRegex } from "../constant/const";
 import Alert from "../primitives/Alert";
 import { appInfo } from "../constant/appinfo";
 import { fetchAppInfo } from "../redux/reducers/infoReducer";
@@ -23,13 +20,11 @@ import { useTranslation } from "react-i18next";
 import SelectLanguage from "../components/pdf/SelectLanguage";
 
 function Login() {
-  const appName =
-    "Lameduse™";
+  const appName = "Lameduse™";
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
-  const { width } = useWindowSize();
   const [state, setState] = useState({
     email: "",
     password: "",
@@ -37,7 +32,7 @@ function Login() {
     alertMsg: "",
     passwordVisible: false,
     loading: false,
-    thirdpartyLoader: false,
+    thirdpartyLoader: false
   });
   const [userDetails, setUserDetails] = useState({
     Company: "",
@@ -54,7 +49,6 @@ function Login() {
   const handleUserExist = async () => {
     checkUserExt();
   };
-
 
   const setLocalVar = (user) => {
     localStorage.setItem("accesstoken", user.sessionToken);
@@ -76,9 +70,7 @@ function Login() {
     const app = await getAppLogo();
     if (app?.error === "invalid_json") {
       setErrMsg(t("server-down", { appName: appName }));
-    } else if (
-      app?.user === "not_exist"
-    ) {
+    } else if (app?.user === "not_exist") {
       navigate("/addadmin");
     }
     if (app?.logo) {
@@ -100,10 +92,9 @@ function Login() {
     setState({ ...state, [name]: value });
   };
 
-  const handleLogin = async (
-  ) => {
-    const email = state?.email
-    const password = state?.password
+  const handleLogin = async () => {
+    const email = state?.email;
+    const password = state?.password;
 
     if (!email || !password) {
       return;
@@ -195,7 +186,7 @@ function Login() {
               localStorage.setItem("PageLanding", menu.pageId);
               localStorage.setItem("defaultmenuid", menu.menuId);
               localStorage.setItem("pageType", menu.pageType);
-                navigate(redirectUrl);
+              navigate(redirectUrl);
             } else {
               showToast("danger", t("role-not-found"));
               logOutUser();
@@ -255,7 +246,7 @@ function Login() {
             localStorage.setItem("PageLanding", menu.pageId);
             localStorage.setItem("defaultmenuid", menu.menuId);
             localStorage.setItem("pageType", menu.pageType);
-              navigate(redirectUrl);
+            navigate(redirectUrl);
           } else {
             setState({ ...state, loading: false });
             logOutUser();
@@ -387,8 +378,8 @@ function Login() {
             localStorage.setItem("PageLanding", menu.pageId);
             localStorage.setItem("defaultmenuid", menu.menuId);
             localStorage.setItem("pageType", menu.pageType);
-              setState({ ...state, loading: false });
-              navigate(redirectUrl);
+            setState({ ...state, loading: false });
+            navigate(redirectUrl);
           } else {
             setState({ ...state, loading: false });
             setIsModal(true);
@@ -398,8 +389,8 @@ function Login() {
           logOutUser();
         }
       } else {
-          showToast("danger", t("user-not-found"));
-          logOutUser();
+        showToast("danger", t("user-not-found"));
+        logOutUser();
       }
     } catch (error) {
       console.error("Error during login flow", error);
@@ -423,120 +414,87 @@ function Login() {
       )}
       {appInfo && appInfo.appId ? (
         <>
-          <div
-            aria-labelledby="loginHeading"
-            role="region"
-            className="pb-1 md:pb-4 pt-10 md:px-10 lg:px-16 h-full"
-          >
-            <div className="md:p-4 lg:p-10 p-4 bg-base-100 text-base-content op-card">
-              <div className="w-[250px] h-[66px] inline-block overflow-hidden">
-                {image && (
-                  <img
-                    src={image}
-                    className="object-contain h-full"
-                    alt="applogo"
+          <AuthLayout logo={image} footer={<SelectLanguage />}>
+            <form onSubmit={handleLoginBtn} aria-label="Login Form">
+              <h1 id="loginHeading" className="text-3xl font-semibold">
+                {t("welcome")}
+              </h1>
+              <fieldset>
+                <legend className="mt-[4px] mb-6 text-sm text-base-content/60">
+                  {t("Login-to-your-account")}
+                </legend>
+                <div className="w-full">
+                  <label className="block text-xs" htmlFor="email">
+                    {t("email")}
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    className="op-input op-input-bordered focus:outline-none hover:border-base-content w-full text-sm"
+                    name="email"
+                    autoComplete="username"
+                    value={state.email}
+                    onChange={handleChange}
+                    required
+                    onInvalid={(e) =>
+                      e.target.setCustomValidity(t("input-required"))
+                    }
+                    onInput={(e) => e.target.setCustomValidity("")}
                   />
-                )}
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-2">
-                <div>
-                  <form onSubmit={handleLoginBtn} aria-label="Login Form">
-                    <h1 className="text-[30px] mt-6">{t("welcome")}</h1>
-                    <fieldset>
-                      <legend className="text-[12px] text-[#878787]">
-                        {t("Login-to-your-account")}
-                      </legend>
-                      <div className="w-full px-6 py-3 my-1 op-card bg-base-100 shadow-md outline outline-1 outline-slate-300/50">
-                        <label className="block text-xs" htmlFor="email">
-                          {t("email")}
-                        </label>
-                        <input
-                          id="email"
-                          type="email"
-                          className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
-                          name="email"
-                          autoComplete="username"
-                          value={state.email}
-                          onChange={handleChange}
-                          required
-                          onInvalid={(e) =>
-                            e.target.setCustomValidity(t("input-required"))
-                          }
-                          onInput={(e) => e.target.setCustomValidity("")}
-                        />
-                        <hr className="my-1 border-none" />
-                            <label className="block text-xs" htmlFor="password">
-                              {t("password")}
-                            </label>
-                            <div className="relative">
-                              <input
-                                id="password"
-                                type={
-                                  state.passwordVisible ? "text" : "password"
-                                }
-                                className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
-                                name="password"
-                                value={state.password}
-                                autoComplete="current-password"
-                                onChange={handleChange}
-                                onInvalid={(e) =>
-                                  e.target.setCustomValidity(
-                                    t("input-required")
-                                  )
-                                }
-                                onInput={(e) => e.target.setCustomValidity("")}
-                                required
-                              />
-                              <span
-                                className="absolute cursor-pointer top-[50%] right-[10px] -translate-y-[50%] text-base-content"
-                                onClick={togglePasswordVisibility}
-                              >
-                                {state.passwordVisible ? (
-                                  <i className="fa-light fa-eye-slash text-xs pb-1" /> // Close eye icon
-                                ) : (
-                                  <i className="fa-light fa-eye text-xs pb-1 " /> // Open eye icon
-                                )}
-                              </span>
-                            </div>
-                          <div className="relative mt-1">
-                            <NavLink
-                              to="/forgetpassword"
-                              className="text-[13px] op-link op-link-primary underline-offset-1 focus:outline-none ml-1"
-                            >
-                              {t("forgot-password")}?
-                            </NavLink>
-                          </div>
-                      </div>
-                    </fieldset>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-center text-xs font-bold mt-2">
-                      <button
-                        type="submit"
-                        className="op-btn op-btn-primary"
-                        disabled={state.loading}
-                      >
-                        {state.loading ? t("loading") : t("login")}
-                      </button>
-                    </div>
-                  </form>
-                </div>
-                {width >= 768 && (
-                  <div className="place-self-center">
-                    <div className="mx-auto md:w-[300px] lg:w-[400px] xl:w-[500px]">
-                      <img
-                        src={login_img}
-                        alt="The image illustrates a person from behind, seated at a desk with a four-monitor computer setup, in an environment with a light blue and white color scheme, featuring a potted plant to the right."
-                        width="100%"
-                      />
-                    </div>
+                  <hr className="my-[6px] border-none" />
+                  <label className="block text-xs" htmlFor="password">
+                    {t("password")}
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="password"
+                      type={state.passwordVisible ? "text" : "password"}
+                      className="op-input op-input-bordered focus:outline-none hover:border-base-content w-full text-sm"
+                      name="password"
+                      value={state.password}
+                      autoComplete="current-password"
+                      onChange={handleChange}
+                      onInvalid={(e) =>
+                        e.target.setCustomValidity(t("input-required"))
+                      }
+                      onInput={(e) => e.target.setCustomValidity("")}
+                      required
+                    />
+                    <span
+                      className="absolute cursor-pointer top-[50%] right-[10px] -translate-y-[50%] text-base-content"
+                      onClick={togglePasswordVisibility}
+                    >
+                      {state.passwordVisible ? (
+                        <i className="fa-light fa-eye-slash text-sm" /> // Close eye icon
+                      ) : (
+                        <i className="fa-light fa-eye text-sm" /> // Open eye icon
+                      )}
+                    </span>
                   </div>
-                )}
+                  <div className="mt-[12px]">
+                    <NavLink
+                      to="/forgetpassword"
+                      className="text-[13px] op-link op-link-primary underline-offset-1"
+                    >
+                      {t("forgot-password")}?
+                    </NavLink>
+                  </div>
+                </div>
+              </fieldset>
+              <div className="mt-6">
+                <button
+                  type="submit"
+                  className="op-btn op-btn-primary w-full"
+                  disabled={state.loading}
+                >
+                  {state.loading ? t("loading") : t("login")}
+                </button>
               </div>
-            </div>
-            <SelectLanguage />
+            </form>
             {state.alertMsg && (
               <Alert type={state.alertType}>{state.alertMsg}</Alert>
             )}
-          </div>
+          </AuthLayout>
           <ModalUi
             isOpen={isModal}
             title={t("additional-info")}

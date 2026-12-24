@@ -130,19 +130,19 @@ const Header = ({ isConsole, setIsLoggingOut }) => {
 
   return (
     <>
-      <div className="op-navbar bg-base-100 shadow touch-none">
+      <div className="op-navbar min-h-14 h-14 px-[14px] bg-base-200 touch-none">
         <div className="flex-none">
           <button
             className="op-btn op-btn-square op-btn-ghost focus:outline-none hover:bg-transparent op-btn-sm no-animation"
             onClick={showSidebar}
           >
-            <i className="fa-light fa-bars text-xl text-base-content"></i>
+            <i className="fa-light fa-bars text-lg text-base-content"></i>
           </button>
         </div>
         <div className="flex-1 ml-2">
           <div
             onClick={() => navigate("/dashboard/35KBoSgoAK")}
-            className="h-[25px] md:h-[40px] w-auto overflow-hidden cursor-pointer"
+            className="app-logo h-[25px] md:h-[32px] w-fit overflow-hidden cursor-pointer"
           >
             {applogo && (
               <img
@@ -160,10 +160,10 @@ const Header = ({ isConsole, setIsLoggingOut }) => {
           {width >= 768 && (
             <div
               onClick={toggleDropdown}
-              className="cursor-pointer w-[35px] h-[35px] rounded-full ring-[1px] ring-offset-2 ring-gray-400 overflow-hidden"
+              className="cursor-pointer w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden"
             >
               <img
-                className="w-[35px] h-[35px] object-contain"
+                className="w-8 h-8 object-cover"
                 src={image}
                 alt="img"
               />
@@ -174,7 +174,7 @@ const Header = ({ isConsole, setIsLoggingOut }) => {
               onClick={toggleDropdown}
               role="button"
               tabIndex="0"
-              className="cursor-pointer text-base-content text-sm"
+              className="cursor-pointer text-base-content text-sm font-medium"
             >
               {username && username}
             </div>
@@ -193,7 +193,7 @@ const Header = ({ isConsole, setIsLoggingOut }) => {
             </div>
             <ul
               tabIndex={0}
-              className={`mt-4 z-[1] p-2 shadow op-dropdown-open op-menu op-menu-sm op-dropdown-content text-base-content bg-base-100 rounded-box w-56 ${
+              className={`mt-[12px] z-[1] p-1.5 shadow-lg border-[1px] border-base-300 op-dropdown-open op-menu op-menu-sm op-dropdown-content text-base-content bg-base-100 rounded-box w-56 ${
                 isOpen ? "" : "hidden"
               }`}
             >

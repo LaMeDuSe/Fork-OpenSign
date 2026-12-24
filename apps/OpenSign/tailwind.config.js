@@ -80,10 +80,10 @@ module.exports = {
     themes: [
       {
         opensigndark: {
-          primary: "#007ACC", // VS Code blue - CTA & highlight color
+          primary: "#3F74D8", // CTA & highlight color
           "primary-content": "#FFFFFF",
 
-          secondary: "#1F2937", // Sidebar background (darker slate)
+          secondary: "#2A2D33",
           "secondary-content": "#E5E7EB",
 
           accent: "#4A9EFF", // Lighter VS Code blue for hover, minor CTA
@@ -92,19 +92,20 @@ module.exports = {
           neutral: "#3C3C3C", // VS Code inactive/disabled element background
           "neutral-content": "#CCCCCC", // VS Code inactive text color
 
-          "base-100": "#121212", // App background
-          "base-200": "#181818", // Slight elevation (cards)
-          "base-300": "#1E1E1E", // Further elevated items (panels)
-          "base-content": "#F3F4F6", // Main text color (soft white)
+          "base-100": "#1A1B1E", // Cards, header, sidebar
+          "base-200": "#131416", // App background
+          "base-300": "#2A2C31", // Raised items, hairlines
+          "base-content": "#ECEDEF",
 
           info: "#2563EB", // For info panels like "Out for signature"
           success: "#22C55E", // Optional: for completed docs or alerts
           warning: "#FBBF24",
           error: "#EF4444",
 
-          "--rounded-btn": "1.9rem",
+          "--rounded-box": "0.75rem",
+          "--rounded-btn": "0.5rem",
           "--tab-border": "2px",
-          "--tab-radius": "0.7rem",
+          "--tab-radius": "0.5rem",
 
           // Custom CSS variables for icon and button states
           "--icon-color": "#CCCCCC",
@@ -131,9 +132,9 @@ module.exports = {
           neutral: "#1B1464",
           "neutral-content": "#FFFFFF",
           "base-100": "#ffffff",
-          "base-200": "#f5f5f5",
-          "base-300": "#e0e0e0",
-          "base-content": "#161616",
+          "base-200": "#f6f7f9",
+          "base-300": "#e4e6eb",
+          "base-content": "#171a23",
           info: "#0080E2",
           "info-content": "#FFFFFF",
           success: "#01B4B6",
@@ -142,9 +143,10 @@ module.exports = {
           "warning-content": "#161616",
           error: "#ef4444",
           "error-content": "#FFFFFF",
-          "--rounded-btn": "1.9rem",
+          "--rounded-box": "0.75rem",
+          "--rounded-btn": "0.5rem",
           "--tab-border": "2px",
-          "--tab-radius": "0.7rem"
+          "--tab-radius": "0.5rem"
         }
       }
     ],

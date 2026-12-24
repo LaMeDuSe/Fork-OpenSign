@@ -193,9 +193,9 @@ function RenderAllPdfPage(props) {
               key={index}
               className={`${
                 props?.pageNumber - 1 === index
-                  ? "border-[red]"
-                  : "border-[#878787]"
-              } border-2 m-[10px] flex justify-center items-center relative`}
+                  ? "op-border-primary"
+                  : "border-base-300 hover:border-base-content/40"
+              } border-2 rounded overflow-hidden cursor-pointer transition-colors m-[10px] flex justify-center items-center relative`}
               onClick={() => {
                 props?.setPageNumber(index + 1);
                 if (props?.setSignBtnPosition) {
@@ -217,7 +217,7 @@ function RenderAllPdfPage(props) {
         </Document>
         {props?.isMergePdfBtn && (
           <button
-            className="mb-2 bg-base-100 px-2 py-2 ring-[0.5px] ring-base-content rounded-box flex gap-1 justify-center items-center"
+            className="mb-2 bg-base-100 px-2 py-2 ring-1 ring-base-300 hover:bg-base-200 rounded-lg flex gap-1 justify-center items-center"
             onClick={() => mergePdfInputRef.current.click()}
             title={t("add-pages")}
           >

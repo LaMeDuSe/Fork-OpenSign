@@ -18,16 +18,16 @@ const Menu = ({ item, isOpen, closeSidebar }) => {
             : `/${item.objectId}`
         }
         className={({ isActive }) =>
-          `${isActive && selectedMenu ? "bg-base-300 text-base-content" : ""} flex gap-x-5 items-center justify-start text-left p-3 text-base-content hover:text-base-content focus:bg-base-300 hover:bg-base-300 hover:no-underline focus:outline-none`
+          `${isActive && selectedMenu ? "nav-active" : ""} flex gap-x-3 items-center justify-start text-left box-border h-9 px-3 text-base-content/80 hover:text-base-content hover:bg-base-300/60 hover:no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40`
         }
         onClick={() => closeSidebar(item.title)}
         tabIndex={isOpen ? 0 : -1}
         role="menuitem"
       >
-        <span className="w-[20px] h-[20px] flex justify-center">
-          <i className={`${item.icon} text-[20px]`} aria-hidden="true"></i>
+        <span className="w-5 flex justify-center">
+          <i className={`${item.icon} text-base`} aria-hidden="true"></i>
         </span>
-        <span className="flex items-center mb-0.5">
+        <span className="truncate">
           {t(`sidebar.${item.title}`, { appName: drivename })}
         </span>
       </NavLink>

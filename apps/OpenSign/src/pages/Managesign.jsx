@@ -351,7 +351,7 @@ const ManageSign = () => {
               />
               <div>
                 {image ? (
-                  <div className="mysignatureCanvas relative border-[2px] border-[#888] rounded-box overflow-hidden">
+                  <div className="mysignatureCanvas relative border-[1px] border-base-content/25 rounded-box overflow-hidden">
                     <img
                       alt="signature"
                       src={image}
@@ -364,7 +364,7 @@ const ManageSign = () => {
                     penColor={penColor}
                     canvasProps={{
                       className:
-                        "mysignatureCanvas border-[2px] border-[#888] rounded-box"
+                        "mysignatureCanvas border-[1px] border-base-content/25 rounded-box"
                     }}
                     onEnd={() =>
                       handleSignatureChange(canvasRef.current.toDataURL())
@@ -429,7 +429,7 @@ const ManageSign = () => {
               />
               <div>
                 {imgInitials ? (
-                  <div className="intialSignature relative border-[1px] border-[#888] rounded-box overflow-hidden">
+                  <div className="intialSignature relative border-[1px] border-base-content/25 rounded-box overflow-hidden">
                     <img
                       alt="inititals"
                       src={imgInitials}
@@ -494,7 +494,7 @@ const ManageSign = () => {
 
               <div
                 onClick={() => stampRef.current.click()}
-                className="mystampCanvas opensigndark:bg-[#1f2937] cursor-pointer border-[2px] opensigncss:border-[#888] opensigndark:border-[#4b5563] rounded-box flex flex-col overflow-hidden w-full h-full aspect-[5/2] justify-center items-center mr-2"
+                className="mystampCanvas cursor-pointer border-[1px] border-dashed border-base-content/40 rounded-box flex flex-col overflow-hidden w-full h-full aspect-[5/2] justify-center items-center mr-2"
               >
                 {stamp ? (
                   <img

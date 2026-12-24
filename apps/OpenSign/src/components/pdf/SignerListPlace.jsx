@@ -31,7 +31,7 @@ function SignerListPlace(props) {
             role="button"
             data-tut="reactourAddbtn"
             disabled={props?.isMailSend ? true : false}
-            className="op-btn op-btn-accent op-btn-outline w-full mt-[14px]"
+            className="op-btn op-btn-secondary w-full mt-[14px]"
             onClick={() => props.handleAddSigner()}
           >
             <i className="fa-light fa-plus"></i> {t("add-role")}
@@ -40,7 +40,7 @@ function SignerListPlace(props) {
           <div
             role="button"
             data-tut="addRecipient"
-            className="op-btn op-btn-accent op-btn-outline w-full mt-[14px]"
+            className="op-btn op-btn-secondary w-full mt-[14px]"
             disabled={props?.isMailSend ? true : false}
             onClick={handleAddRecipient}
           >

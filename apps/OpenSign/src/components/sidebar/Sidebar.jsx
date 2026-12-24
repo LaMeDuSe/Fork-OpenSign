@@ -77,39 +77,37 @@ const Sidebar = () => {
   };
   return (
     <aside
-      className={`absolute max-lg:min-h-screen lg:relative bg-base-100 overflow-y-auto transition-all z-[500] shadow-lg hide-scrollbar
-     ${isOpen ? "w-full md:w-64" : "w-0"}`}
+      className={`absolute max-lg:min-h-screen lg:relative flex flex-col bg-base-200 overflow-y-auto overflow-x-hidden transition-all z-[500] hide-scrollbar
+     ${isOpen ? "w-full md:w-60" : "w-0"}`}
     >
-      <div className="flex px-2 py-3 gap-2 items-center shadow-md">
+      <div className="flex mx-[12px] mt-[12px] mb-[4px] p-2 gap-3 items-center">
         <div
           onClick={() => handleProfile()}
-          className="w-[75px] h-[75px] rounded-full ring-[2px] ring-offset-2 ring-gray-400 overflow-hidden cursor-pointer"
+          className="w-9 h-9 shrink-0 rounded-full ring-1 ring-base-300 overflow-hidden cursor-pointer"
         >
           <img
-            className="w-full h-full object-contain"
+            className="w-full h-full object-cover"
             src={image}
             alt="Profile"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <p
             onClick={handleProfile}
-            className="text-[14px] font-bold text-base-content cursor-pointer"
+            className="text-sm font-semibold text-base-content truncate cursor-pointer"
           >
             {username}
           </p>
           <p
             onClick={handleProfile}
-            className={`cursor-pointer text-[12px] text-base-content ${
-              tenantname ? "mt-2" : ""
-            }`}
+            className="cursor-pointer text-xs text-base-content/60 truncate"
           >
             {tenantname}
           </p>
         </div>
       </div>
       <nav
-        className="op-menu op-menu-sm"
+        className="op-menu op-menu-sm px-[12px] py-2"
         aria-label="Lameduse Sidebar Navigation"
       >
         <ul
@@ -137,7 +135,7 @@ const Sidebar = () => {
           )}
         </ul>
       </nav>
-        <footer className="my-3 flex justify-center items-center text-[25px] text-base-content gap-3">
+        <footer className="mt-auto px-[24px] py-[16px] flex items-center text-lg text-base-content/50 gap-4">
           <SocialMedia />
         </footer>
     </aside>
