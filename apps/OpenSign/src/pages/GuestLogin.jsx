@@ -1,13 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
 import axios from "axios";
-import {
-  emailRegex,
-} from "../constant/const";
-import {
-  contractUsers,
-  saveLanguageInLocal
-} from "../constant/Utils";
+import { emailRegex } from "../constant/const";
+import { contractUsers, saveLanguageInLocal } from "../constant/Utils";
 import { appInfo } from "../constant/appinfo";
 import Parse from "parse";
 import { useTranslation } from "react-i18next";
@@ -15,6 +10,7 @@ import SelectLanguage from "../components/pdf/SelectLanguage";
 import LoaderWithMsg from "../primitives/LoaderWithMsg";
 import ModalUi from "../primitives/ModalUi";
 import Loader from "../primitives/Loader";
+import AuthLayout from "../components/AuthLayout";
 
 function GuestLogin() {
   const { t, i18n } = useTranslation();
@@ -72,18 +68,14 @@ function GuestLogin() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-
   //function generate serverUrl and parseAppId from url and save it in local storage
   const handleServerUrl = async () => {
-      setAppLogo(appInfo.applogo);
+    setAppLogo(appInfo.applogo);
     const favicon = localStorage.getItem("favicon");
 
     localStorage.clear(); // Clears everything
     localStorage.setItem("favicon", favicon);
-    localStorage.setItem(
-      "appname",
-        "Lameduse™"
-    );
+    localStorage.setItem("appname", "Lameduse™");
     //save isGuestSigner true in local to handle login flow header in mobile view
     localStorage.setItem("isGuestSigner", true);
     saveLanguageInLocal(i18n);
@@ -135,7 +127,7 @@ function GuestLogin() {
     try {
       const params = {
         email: email?.toLowerCase()?.replace(/\s/g, "")?.toString(),
-        docId: documentId,
+        docId: documentId
       };
       const Otp = await Parse.Cloud.run("SendOTPMailV1", params);
       if (Otp) {
@@ -216,7 +208,6 @@ function GuestLogin() {
     }
   };
 
-
   const handleUserData = async (e) => {
     e.preventDefault();
     if (!emailRegex.test(contact.email?.toLowerCase()?.replace(/\s/g, ""))) {
@@ -259,7 +250,6 @@ function GuestLogin() {
 
   return (
     <div>
-
       {/* OTP Verification Modal */}
       {EnterOTP && (
         <ModalUi
@@ -308,181 +298,167 @@ function GuestLogin() {
       {isLoading.isLoad ? (
         <LoaderWithMsg isLoading={isLoading} />
       ) : (
-        <div className="pb-1 md:pb-4 pt-10 md:px-10 lg:px-16">
-          <div className="md:p-4 lg:p-10 p-4 text-base-content bg-base-100 op-card shadow-md">
-            <div className="w-[250px] h-[66px] inline-block overflow-hidden mb-6">
-              {appLogo && (
-                <img
-                  src={appLogo}
-                  className="object-contain h-full"
-                  alt="logo"
+        <AuthLayout logo={appLogo} footer={<SelectLanguage />}>
+          {contactId ? (
+            <div className="w-full">
+              <h1 className="text-[40px] leading-[1.1] font-semibold">
+                {t("welcome")}
+              </h1>
+              <legend className="text-sm text-base-content/70 mt-[12px] mb-4">
+                {t("get-otp-alert")}
+              </legend>
+              <div className="my-2">
+                <input
+                  type="email"
+                  name="email"
+                  value={email}
+                  className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full disabled:text-[#5c5c5c] text-xs"
+                  disabled
                 />
-              )}
+              </div>
+              <div className="mt-3">
+                <button
+                  className="op-btn op-btn-primary flex items-center"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    SendOtp();
+                  }}
+                  disabled={loading}
+                >
+                  <i className="fa-light fa-message-sms mr-2"></i>
+                  {loading ? t("loading") : t("get-verification-code")}
+                </button>
+              </div>
             </div>
-            {contactId ? (
-              <div className="w-full md:w-[50%] text-base-content">
-                <h1 className="text-2xl md:text-[30px]">{t("welcome")}</h1>
-                <legend className="text-[12px] text-[#878787] mt-2 mb-1">
-                  {t("get-otp-alert")}
-                </legend>
-                <div className="p-[20px] outline outline-1 outline-slate-300/50 my-2 op-card shadow-md">
+          ) : (
+            <div className="w-full">
+              <h1 className="text-[40px] leading-[1.1] font-semibold">
+                {t("welcome")}
+              </h1>
+              <legend className="text-sm text-base-content/70 mt-[12px] mb-4">
+                {t("provide-your-details")}
+              </legend>
+              <form className="my-2" onSubmit={handleUserData}>
+                <div className="mb-2">
+                  <label htmlFor="name" className="block text-xs font-semibold">
+                    {t("name")}
+                    <span className="text-[red] text-[13px]"> *</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={contact.name}
+                    onChange={handleInputChange}
+                    className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
+                    disabled={loading}
+                    onInvalid={(e) =>
+                      e.target.setCustomValidity(t("input-required"))
+                    }
+                    onInput={(e) => e.target.setCustomValidity("")}
+                    placeholder={t("enter-name")}
+                    required
+                  />
+                </div>
+                <div className="mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-xs font-semibold"
+                  >
+                    {t("email")}
+                    <span className="text-[red] text-[13px]"> *</span>
+                  </label>
                   <input
                     type="email"
                     name="email"
-                    value={email}
-                    className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full disabled:text-[#5c5c5c] text-xs"
+                    value={contact.email}
+                    onChange={handleInputChange}
+                    className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
+                    placeholder={t("enter-email")}
+                    required
                     disabled
                   />
                 </div>
-                <div className="mt-3">
+                {isOptionalDetails && (
+                  <>
+                    <div className="mb-2">
+                      <label
+                        htmlFor="phone"
+                        className="block text-xs font-semibold"
+                      >
+                        {t("phone")}
+                      </label>
+                      <input
+                        type="text"
+                        name="phone"
+                        value={contact.phone}
+                        onChange={handleInputChange}
+                        className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
+                        disabled={loading}
+                        placeholder={t("phone-optional")}
+                      />
+                    </div>
+                    <div className="mb-2">
+                      <label
+                        htmlFor="company"
+                        className="block text-xs font-semibold"
+                      >
+                        {t("company")}
+                      </label>
+                      <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        value={contact.company}
+                        onChange={handleInputChange}
+                        className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
+                        disabled={loading}
+                        placeholder={t("phone-optional")}
+                      />
+                    </div>
+                    <div className="mb-2">
+                      <label
+                        htmlFor="jobTitle"
+                        className="block text-xs font-semibold"
+                      >
+                        {t("job-title")}
+                      </label>
+                      <input
+                        type="text"
+                        id="jobTitle"
+                        name="jobTitle"
+                        value={contact.jobTitle}
+                        onChange={handleInputChange}
+                        className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
+                        disabled={loading}
+                        placeholder={t("phone-optional")}
+                      />
+                    </div>
+                  </>
+                )}
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setIsOptionalDetails(!isOptionalDetails);
+                  }}
+                  className="text-base-content/60 no-underline hover:underline focus:outline-none max-w-fit text-xs"
+                >
+                  {isOptionalDetails
+                    ? t("hide-optional-details")
+                    : t("optional-details")}
+                </button>
+                <div className="mt-2 flex justify-start">
                   <button
-                    className="op-btn op-btn-primary flex items-center"
-                    onClick={(e) => {
-                      e.preventDefault();
-                        SendOtp();
-                    }}
+                    type="submit"
+                    className="op-btn op-btn-primary"
                     disabled={loading}
                   >
-                        <i className="fa-light fa-message-sms mr-2"></i>
-                        {loading ? t("loading") : t("get-verification-code")}
+                    {loading ? t("loading") : t("next")}
                   </button>
                 </div>
-              </div>
-            ) : (
-              <div className="w-full md:w-[50%] text-base-content">
-                <h1 className="text-2xl md:text-[30px]">{t("welcome")}</h1>
-                <legend className="text-[12px] text-[#878787] mt-2">
-                  {t("provide-your-details")}
-                </legend>
-                <form
-                  className="p-[20px] pt-[15px] outline outline-1 outline-slate-300/50 my-2 op-card shadow-md"
-                  onSubmit={handleUserData}
-                >
-                  <div className="mb-2">
-                    <label
-                      htmlFor="name"
-                      className="block text-xs font-semibold"
-                    >
-                      {t("name")}
-                      <span className="text-[red] text-[13px]"> *</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={contact.name}
-                      onChange={handleInputChange}
-                      className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
-                      disabled={loading}
-                      onInvalid={(e) =>
-                        e.target.setCustomValidity(t("input-required"))
-                      }
-                      onInput={(e) => e.target.setCustomValidity("")}
-                      placeholder={t("enter-name")}
-                      required
-                    />
-                  </div>
-                  <div className="mb-2">
-                    <label
-                      htmlFor="email"
-                      className="block text-xs font-semibold"
-                    >
-                      {t("email")}
-                      <span className="text-[red] text-[13px]"> *</span>
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={contact.email}
-                      onChange={handleInputChange}
-                      className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
-                      placeholder={t("enter-email")}
-                      required
-                      disabled
-                    />
-                  </div>
-                  {isOptionalDetails && (
-                    <>
-                      <div className="mb-2">
-                        <label
-                          htmlFor="phone"
-                          className="block text-xs font-semibold"
-                        >
-                          {t("phone")}
-                        </label>
-                        <input
-                          type="text"
-                          name="phone"
-                          value={contact.phone}
-                          onChange={handleInputChange}
-                          className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
-                          disabled={loading}
-                          placeholder={t("phone-optional")}
-                        />
-                      </div>
-                      <div className="mb-2">
-                        <label
-                          htmlFor="company"
-                          className="block text-xs font-semibold"
-                        >
-                          {t("company")}
-                        </label>
-                        <input
-                          type="text"
-                          id="company"
-                          name="company"
-                          value={contact.company}
-                          onChange={handleInputChange}
-                          className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
-                          disabled={loading}
-                          placeholder={t("phone-optional")}
-                        />
-                      </div>
-                      <div className="mb-2">
-                        <label
-                          htmlFor="jobTitle"
-                          className="block text-xs font-semibold"
-                        >
-                          {t("job-title")}
-                        </label>
-                        <input
-                          type="text"
-                          id="jobTitle"
-                          name="jobTitle"
-                          value={contact.jobTitle}
-                          onChange={handleInputChange}
-                          className="op-input op-input-bordered op-input-sm focus:outline-none hover:border-base-content w-full text-xs"
-                          disabled={loading}
-                          placeholder={t("phone-optional")}
-                        />
-                      </div>
-                    </>
-                  )}
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsOptionalDetails(!isOptionalDetails);
-                    }}
-                    className="text-base-content/60 no-underline hover:underline focus:outline-none max-w-fit text-xs"
-                  >
-                    {isOptionalDetails
-                      ? t("hide-optional-details")
-                      : t("optional-details")}
-                  </button>
-                  <div className="mt-2 flex justify-start">
-                    <button
-                      type="submit"
-                      className="op-btn op-btn-primary"
-                      disabled={loading}
-                    >
-                      {loading ? t("loading") : t("next")}
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
-          </div>
-          <SelectLanguage />
-        </div>
+              </form>
+            </div>
+          )}
+        </AuthLayout>
       )}
     </div>
   );

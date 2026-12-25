@@ -1083,7 +1083,7 @@ const DocumentsReport = (props) => {
         )}
         <div
           ref={titleRef}
-          className="flex flex-row items-center justify-between my-2 mx-3 text-xl"
+          className="flex flex-row items-center justify-between my-2 mx-3 text-lg"
         >
           <div className="font-semibold">
             {t(`report-name.${props.ReportName}`)}{" "}

@@ -77,8 +77,8 @@ function ForgotPassword() {
       {toast?.message && <Alert type={toast.type}>{toast.message}</Alert>}
       <AuthLayout logo={image}>
         <form onSubmit={handleSubmit}>
-          <h2 className="text-3xl font-semibold">{t("welcome")}</h2>
-          <p className="mt-[4px] mb-6 text-sm text-base-content/60">
+          <h2 className="text-[40px] leading-[1.1] font-semibold">{t("welcome")}</h2>
+          <p className="mt-[12px] mb-8 text-base text-base-content/60">
             {t("reset-password-alert-3")}
           </p>
           <div>

@@ -196,7 +196,7 @@ const HomeLayout = () => {
             {/* MAIN (includes both content + footer in one scrollable column) */}
             <main
               id="renderList"
-              className="page-sheet flex-1 min-w-0 bg-base-100 text-base-content border-base-300 overflow-auto transition-all duration-300 ease-in-out"
+              className="page-sheet flex-1 min-w-0 bg-base-100 text-base-content overflow-auto transition-all duration-300 ease-in-out"
             >
               <div className="flex flex-col min-h-full">
                 {/* your page content */}

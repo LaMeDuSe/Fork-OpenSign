@@ -78,7 +78,7 @@ const Sidebar = () => {
   return (
     <aside
       className={`absolute max-lg:min-h-screen lg:relative flex flex-col bg-base-200 overflow-y-auto overflow-x-hidden transition-all z-[500] hide-scrollbar
-     ${isOpen ? "w-full md:w-60" : "w-0"}`}
+     ${isOpen ? "w-full md:w-64" : "w-0"}`}
     >
       <div className="flex mx-[12px] mt-[12px] mb-[4px] p-2 gap-3 items-center">
         <div
@@ -107,11 +107,11 @@ const Sidebar = () => {
         </div>
       </div>
       <nav
-        className="op-menu op-menu-sm px-[12px] py-2"
+        className="op-menu op-menu-sm grid-cols-[minmax(0,1fr)] grid px-[12px] py-2"
         aria-label="Lameduse Sidebar Navigation"
       >
         <ul
-          className="text-sm"
+          className="text-sm min-w-0"
           role="menubar"
           aria-label="Lameduse Sidebar Navigation"
         >

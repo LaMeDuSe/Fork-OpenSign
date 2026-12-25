@@ -416,11 +416,11 @@ function Login() {
         <>
           <AuthLayout logo={image} footer={<SelectLanguage />}>
             <form onSubmit={handleLoginBtn} aria-label="Login Form">
-              <h1 id="loginHeading" className="text-3xl font-semibold">
+              <h1 id="loginHeading" className="text-[40px] leading-[1.1] font-semibold">
                 {t("welcome")}
               </h1>
               <fieldset>
-                <legend className="mt-[4px] mb-6 text-sm text-base-content/60">
+                <legend className="mt-[12px] mb-8 text-base text-base-content/60">
                   {t("Login-to-your-account")}
                 </legend>
                 <div className="w-full">

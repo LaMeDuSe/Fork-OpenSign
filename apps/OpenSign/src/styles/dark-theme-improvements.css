@@ -4,26 +4,26 @@
 [data-theme="opensigndark"] {
   /* Primary button disabled state */
   .op-btn-primary:disabled {
-    background-color: #3C3C3C !important;
+    background-color: #26215e !important;
     color: #CCCCCC !important;
-    border-color: #565656 !important;
+    border-color: #2c2862 !important;
     opacity: 1 !important;
     cursor: not-allowed !important;
   }
 
   .op-btn-primary:disabled:hover {
-    background-color: #3C3C3C !important;
+    background-color: #26215e !important;
     color: #CCCCCC !important;
-    border-color: #565656 !important;
+    border-color: #2c2862 !important;
     transform: none !important;
     box-shadow: none !important;
   }
 
   /* Secondary button disabled state */
   .op-btn-secondary:disabled {
-    background-color: #2A2A2A !important;
+    background-color: #1d1949 !important;
     color: #999999 !important;
-    border-color: #444444 !important;
+    border-color: #2c2862 !important;
     opacity: 1 !important;
     cursor: not-allowed !important;
   }
@@ -32,7 +32,7 @@
   .op-btn-ghost:disabled {
     background-color: transparent !important;
     color: #666666 !important;
-    border-color: #444444 !important;
+    border-color: #2c2862 !important;
     opacity: 1 !important;
     cursor: not-allowed !important;
   }
@@ -58,7 +58,7 @@
 
   /* Hover states for better interactivity */
   .hover\\:bg-gray-200:hover {
-    background-color: #2A2A2A !important;
+    background-color: #1d1949 !important;
   }
 
   .hover\\:text-gray-600:hover {
@@ -69,9 +69,9 @@
   .op-input:disabled,
   .op-select:disabled,
   .op-textarea:disabled {
-    background-color: #2A2A2A !important;
+    background-color: #1d1949 !important;
     color: #999999 !important;
-    border-color: #444444 !important;
+    border-color: #2c2862 !important;
     cursor: not-allowed !important;
   }
 
@@ -81,7 +81,7 @@
   }
 
   .dropdown-item:hover {
-    background-color: #2A2A2A !important;
+    background-color: #1d1949 !important;
     color: #FFFFFF !important;
   }
 
@@ -105,15 +105,15 @@
 
   /* Tooltip improvements */
   .op-tooltip {
-    background-color: #1F2937 !important;
+    background-color: #141139 !important;
     color: #E5E7EB !important;
-    border-color: #4B5563 !important;
+    border-color: #2c2862 !important;
   }
 
   /* Card and panel borders */
   .op-card,
   .border-gray-300 {
-    border-color: #2C2C2C !important;
+    border-color: #2c2862 !important;
   }
 
   /* Loading states */

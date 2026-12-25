@@ -300,7 +300,7 @@ const UserList = () => {
                   {isAlert.msg && (
                     <Alert type={isAlert.type}>{isAlert.msg}</Alert>
                   )}
-                  <div className="flex flex-row items-center justify-between my-2 mx-3 text-xl">
+                  <div className="flex flex-row items-center justify-between my-2 mx-3 text-lg">
                     <div className="font-semibold">
                       {t("report-name.Users")}{" "}
                       <span className="text-xs md:text-[13px] font-normal">

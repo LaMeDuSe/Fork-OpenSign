@@ -64,8 +64,8 @@
 }
 
 [data-theme="opensigndark"] .tabWidth {
-  border: 1px solid #1f2937 !important;
-  background-color: #1f2937 !important;
+  border: 1px solid #141139 !important;
+  background-color: #141139 !important;
 }
 
 .intialSignatureCanvas {
@@ -87,42 +87,42 @@
 
 /* Dark mode support for initials box in /managesign */
 [data-theme="opensigndark"] .intialSignature {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: #ffffff !important;
+  border-color: #2c2862 !important;
 }
 
 [data-theme="opensigndark"] .intialSignatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: #ffffff !important;
+  border-color: #2c2862 !important;
 }
 
 /* Also support signature canvas for consistency */
 [data-theme="opensigndark"] .signatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: #ffffff !important;
+  border-color: #2c2862 !important;
 }
 
 /* Dark mode support for initials box in /managesign */
 [data-theme="opensigndark"] .intialSignature {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: #ffffff !important;
+  border-color: #2c2862 !important;
 }
 
 [data-theme="opensigndark"] .intialSignatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: #ffffff !important;
+  border-color: #2c2862 !important;
 }
 
 /* Also support signature canvas for consistency */
 [data-theme="opensigndark"] .signatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: #ffffff !important;
+  border-color: #2c2862 !important;
 }
 
 /* Also support signature canvas for consistency */
 [data-theme="opensigndark"] .mysignatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: #ffffff !important;
+  border-color: #2c2862 !important;
 }
 
 .icon {

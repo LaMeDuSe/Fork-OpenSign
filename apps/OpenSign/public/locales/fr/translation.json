@@ -61,7 +61,7 @@
   "session-expired": "Votre session a expiré.",
   "user": "Utilisateur",
   "public-profile-help": "Il s'agit de votre URL publique. Copiez-le ou partagez-le avec le signataire et vous pourrez voir tous vos modèles définis publiquement.",
-  "welcome": "Content de te revoir!",
+  "welcome": "Bon retour",
   "Login-to-your-account": "Se connecter à son compte",
   "password": "Mot de passe",
   "forgot-password": "Mot de passe oublié",
@@ -81,7 +81,7 @@
   "register": "S'enregistrer ",
   "sidebar": {
     "Dashboard": "Tableau de bord",
-    "Sign yourself": "signez vous-même",
+    "Sign yourself": "Signez vous-même",
     "Request signatures": "Demander des signatures",
     "Templates": "Modèles",
     "Analytics": "Analytique",
@@ -219,7 +219,7 @@
     "Contactbook": "Il s'agit d'une liste de contacts/signataires que vous avez ajoutés. Ceux-ci apparaîtront sous forme de suggestions lorsque vous tenterez d'ajouter des signataires à un nouveau document.",
     "Templates": "Il s'agit d'une liste de modèles à votre disposition pour créer des documents. Vous pouvez cliquer sur le bouton 'Utiliser' pour créer un nouveau document à l'aide d'un modèle, modifier le document et ajouter des signataires à l'étape suivante."
   },
-  "Sign Yourself": "signez vous-même",
+  "Sign Yourself": "Signez vous-même",
   "Request Signatures": "Demander des signatures",
   "New Template": "Nouveau modèle",
   "file-type": "pdf, png, jpg, jpeg",

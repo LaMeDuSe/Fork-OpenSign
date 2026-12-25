@@ -80,30 +80,30 @@ module.exports = {
     themes: [
       {
         opensigndark: {
-          primary: "#3F74D8", // CTA & highlight color
+          primary: "#0074cc", // CTA & highlight color
           "primary-content": "#FFFFFF",
 
-          secondary: "#2A2D33",
-          "secondary-content": "#E5E7EB",
+          secondary: "#26215e",
+          "secondary-content": "#cfd2ea",
 
-          accent: "#4A9EFF", // Lighter VS Code blue for hover, minor CTA
+          accent: "#5cc8f2", // Links and icons on dark
           "accent-content": "#FFFFFF",
 
-          neutral: "#3C3C3C", // VS Code inactive/disabled element background
-          "neutral-content": "#CCCCCC", // VS Code inactive text color
+          neutral: "#26215e", 
+          "neutral-content": "#cfd2ea", 
 
-          "base-100": "#1A1B1E", // Cards, header, sidebar
-          "base-200": "#131416", // App background
-          "base-300": "#2A2C31", // Raised items, hairlines
-          "base-content": "#ECEDEF",
+          "base-100": "#141139", // Cards, header, sidebar
+          "base-200": "#0b0928", // App background
+          "base-300": "#2c2862", // Raised items, hairlines
+          "base-content": "#cfd2ea",
 
           info: "#2563EB", // For info panels like "Out for signature"
           success: "#22C55E", // Optional: for completed docs or alerts
           warning: "#FBBF24",
           error: "#EF4444",
 
-          "--rounded-box": "0.75rem",
-          "--rounded-btn": "0.5rem",
+          "--rounded-box": "0.875rem",
+          "--rounded-btn": "0.625rem",
           "--tab-border": "2px",
           "--tab-radius": "0.5rem",
 
@@ -111,14 +111,14 @@ module.exports = {
           "--icon-color": "#CCCCCC",
           "--icon-color-muted": "#999999",
           "--icon-color-disabled": "#858585",
-          "--btn-disabled-bg": "#3C3C3C",
+          "--btn-disabled-bg": "#26215e",
           "--btn-disabled-color": "#CCCCCC",
-          "--btn-disabled-border": "#565656",
+          "--btn-disabled-border": "#2c2862",
 
           // Optional polish
           "--navbar-padding": "0.8rem",
-          "--border-color": "#2C2C2C", // Card/table separation
-          "--tooltip-color": "#1F2937"
+          "--border-color": "#2c2862", // Card/table separation
+          "--tooltip-color": "#26215e"
         }
       },
       {
@@ -132,9 +132,9 @@ module.exports = {
           neutral: "#1B1464",
           "neutral-content": "#FFFFFF",
           "base-100": "#ffffff",
-          "base-200": "#f6f7f9",
-          "base-300": "#e4e6eb",
-          "base-content": "#171a23",
+          "base-200": "#edf4fb",
+          "base-300": "#dbe4f0",
+          "base-content": "#35325e",
           info: "#0080E2",
           "info-content": "#FFFFFF",
           success: "#01B4B6",
@@ -143,8 +143,8 @@ module.exports = {
           "warning-content": "#161616",
           error: "#ef4444",
           "error-content": "#FFFFFF",
-          "--rounded-box": "0.75rem",
-          "--rounded-btn": "0.5rem",
+          "--rounded-box": "0.875rem",
+          "--rounded-btn": "0.625rem",
           "--tab-border": "2px",
           "--tab-radius": "0.5rem"
         }

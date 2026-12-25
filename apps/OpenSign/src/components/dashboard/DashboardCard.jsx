@@ -323,7 +323,7 @@ const DashboardCard = (props) => {
     >
       {/* the card that waits for the user's own signature carries the signing line */}
       {props.Label === "Need your Signature" && (
-        <SignatureStroke className="absolute right-[32px] bottom-[24px] h-[104px] opacity-60 hidden lg:block" />
+        <SignatureStroke className="absolute right-[32px] bottom-[24px] h-[104px] opacity-80 hidden lg:block" />
       )}
       <div className="flex items-center gap-2 text-[15px] font-medium">
         <i className={props.Icon ? props.Icon : "fa-light fa-info"}></i>

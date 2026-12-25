@@ -110,7 +110,7 @@ const GetDashboard = (props) => {
           <h1 className="text-[28px] font-semibold">
             {t("sidebar.Dashboard")}
           </h1>
-          <div data-tut={"tourbutton"} className="flex gap-2">
+          <div data-tut={"tourbutton"} className="flex flex-wrap gap-2">
             {buttonList.map((btn) => (
               <Button
                 key={btn.label}

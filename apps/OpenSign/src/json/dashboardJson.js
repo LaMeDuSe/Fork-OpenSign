@@ -7,7 +7,7 @@ const dashboardJson = [
         widget: {
           type: "Card",
           icon: "fa-light fa-signature",
-          bgColor: "op-bg-primary text-primary-content",
+          bgColor: "waves-still",
           label: "Need your Signature",
           description: null,
           data: {
